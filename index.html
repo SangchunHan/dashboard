@@ -1,0 +1,2554 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>통합 성과관리 시스템</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#eef1f7; --bg-soft:#f6f8fc; --surface:#ffffff; --surface-2:#f7f9fd;
+  --border:#e2e7f2; --border-strong:#d3dbec;
+  --text-1:#101a33; --text-2:#4a5570; --text-3:#8792ab;
+  --primary:#2a68d6; --primary-600:#1e51ac; --primary-100:#e8f0fd; --primary-50:#f2f7fe;
+  --navy:#0f1830; --navy-2:#16213f; --navy-line:rgba(255,255,255,0.09); --navy-text:rgba(255,255,255,0.62);
+  --radius-lg:20px; --radius-md:14px; --radius-sm:10px;
+  --shadow:0 10px 30px rgba(16,26,52,0.07); --shadow-sm:0 2px 10px rgba(16,26,52,0.05);
+  --good:#0ca30c; --good-bg:#e6f7ea; --good-border:#bfe8c8; --good-text:#146c2e;
+  --warn:#c98500; --warn-bg:#fff3d6; --warn-border:#f3d896; --warn-text:#8a5a00;
+  --bad:#d03b3b; --bad-bg:#fdeceb; --bad-border:#f3bcb8; --bad-text:#b3261e;
+  --gray:#8792ab; --gray-bg:#f0f2f6; --gray-border:#dde2ee; --gray-text:#616d85;
+  --violet-bg:#eeecfb; --violet-border:#d6d1f2; --violet-text:#4a3aa7;
+  --teal-bg:#e6f5f3; --teal-border:#bfe3dd; --teal-text:#0f6e63;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0b1120; --bg-soft:#0e1526; --surface:#131b2e; --surface-2:#0f1626;
+    --border:#243154; --border-strong:#30406b;
+    --text-1:#f1f4fb; --text-2:#c1c9de; --text-3:#8592b0;
+    --primary:#5b93e8; --primary-600:#7ba8ee; --primary-100:#1c2c4d; --primary-50:#162140;
+    --shadow:0 10px 30px rgba(0,0,0,0.35); --shadow-sm:0 2px 10px rgba(0,0,0,0.3);
+    --good-bg:#123420; --good-border:#1e5c37; --good-text:#4fd377;
+    --warn-bg:#3a2b0c; --warn-border:#6b4f14; --warn-text:#f0b93d;
+    --bad-bg:#3a1616; --bad-border:#6b2626; --bad-text:#f18b86;
+    --gray-bg:#1a2136; --gray-border:#2c3856; --gray-text:#a6b0c8;
+    --violet-bg:#241f42; --violet-border:#392f6b; --violet-text:#b7abf0;
+    --teal-bg:#0f2b28; --teal-border:#1c4b45; --teal-text:#6fd6c7;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0b1120; --bg-soft:#0e1526; --surface:#131b2e; --surface-2:#0f1626;
+  --border:#243154; --border-strong:#30406b;
+  --text-1:#f1f4fb; --text-2:#c1c9de; --text-3:#8592b0;
+  --primary:#5b93e8; --primary-600:#7ba8ee; --primary-100:#1c2c4d; --primary-50:#162140;
+  --shadow:0 10px 30px rgba(0,0,0,0.35); --shadow-sm:0 2px 10px rgba(0,0,0,0.3);
+  --good-bg:#123420; --good-border:#1e5c37; --good-text:#4fd377;
+  --warn-bg:#3a2b0c; --warn-border:#6b4f14; --warn-text:#f0b93d;
+  --bad-bg:#3a1616; --bad-border:#6b2626; --bad-text:#f18b86;
+  --gray-bg:#1a2136; --gray-border:#2c3856; --gray-text:#a6b0c8;
+  --violet-bg:#241f42; --violet-border:#392f6b; --violet-text:#b7abf0;
+  --teal-bg:#0f2b28; --teal-border:#1c4b45; --teal-text:#6fd6c7;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text-2);font-family:'Noto Sans KR',system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;}
+h1,h2,h3,h4{margin:0;color:var(--text-1);}
+button{font-family:inherit;}
+input,select,textarea{font-family:inherit;}
+::selection{background:var(--primary-100);}
+a{color:var(--primary);}
+
+.app{display:flex;min-height:100vh;}
+
+/* ---------- SIDEBAR ---------- */
+.sidebar{width:248px;flex:none;background:linear-gradient(180deg,var(--navy),var(--navy-2));display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;}
+.side-logo{padding:26px 22px 18px;border-bottom:1px solid var(--navy-line);}
+.side-logo-eyebrow{font-size:10px;font-weight:700;letter-spacing:2px;color:#7fa6ec;text-transform:uppercase;margin-bottom:8px;}
+.side-logo-title{font-size:17px;font-weight:800;color:#fff;line-height:1.4;}
+.side-logo-sub{font-size:11px;color:rgba(255,255,255,0.38);margin-top:6px;font-weight:400;}
+.side-nav{flex:1;padding:14px 12px;}
+.side-nav-label{font-size:10px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:rgba(255,255,255,0.28);padding:16px 10px 8px;}
+.nav-item{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:10px;cursor:pointer;color:var(--navy-text);font-size:13.5px;font-weight:500;margin-bottom:2px;transition:background .15s,color .15s;user-select:none;}
+.nav-item:hover{background:rgba(255,255,255,0.06);color:#fff;}
+.nav-item.active{background:var(--primary);color:#fff;font-weight:700;box-shadow:0 4px 14px rgba(42,104,214,0.4);}
+.nav-icon{width:18px;text-align:center;font-size:15px;}
+.side-foot{padding:16px 22px;border-top:1px solid var(--navy-line);font-size:10.5px;color:rgba(255,255,255,0.28);line-height:1.7;}
+
+/* ---------- MAIN ---------- */
+.main{flex:1;min-width:0;display:flex;flex-direction:column;}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:16px 30px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;z-index:20;flex-wrap:wrap;}
+.topbar-title{font-size:18px;font-weight:800;color:var(--text-1);}
+.topbar-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.year-badge{background:var(--primary-100);color:var(--primary-600);font-size:11.5px;font-weight:700;padding:6px 13px;border-radius:20px;}
+.org-badge{font-size:11.5px;color:var(--text-3);font-weight:500;}
+.cloud-sync-badge{font-size:11px;font-weight:600;padding:5px 11px;border-radius:20px;white-space:nowrap;}
+.cloud-sync-badge.ok{background:var(--good-bg);color:var(--good-text);border:1px solid var(--good-border);}
+.cloud-sync-badge.warn{background:var(--warn-bg);color:var(--warn-text);border:1px solid var(--warn-border);}
+
+.content{flex:1;padding:24px 26px 80px;max-width:none;width:100%;margin:0;}
+.page{display:none;}
+.page.active{display:block;}
+
+.section-head{margin-bottom:18px;}
+.section-head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.section-title{font-size:20px;font-weight:800;color:var(--text-1);margin-bottom:4px;}
+.section-desc{font-size:12.5px;color:var(--text-3);font-weight:400;}
+
+.block{margin-bottom:34px;}
+.block-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap;}
+.block-title{font-size:15.5px;font-weight:700;color:var(--text-1);display:flex;align-items:center;gap:8px;}
+.block-title .count{font-size:11.5px;font-weight:600;color:var(--text-3);background:var(--surface-2);border:1px solid var(--border);padding:2px 9px;border-radius:20px;}
+.block-note{font-size:11.5px;color:var(--text-3);}
+
+/* ---------- STAT TILES ---------- */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:30px;}
+.stat-tile{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:18px 20px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;}
+.stat-tile::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;}
+.stat-tile.t-blue::before{background:var(--primary);}
+.stat-tile.t-green::before{background:var(--good);}
+.stat-tile.t-yellow::before{background:var(--warn);}
+.stat-tile.t-red::before{background:var(--bad);}
+.stat-label{font-size:11px;font-weight:600;color:var(--text-3);letter-spacing:.4px;margin-bottom:8px;padding-right:40px;}
+.stat-value{font-size:27px;font-weight:800;color:var(--text-1);font-variant-numeric:tabular-nums;}
+.stat-sub{font-size:11.5px;color:var(--text-3);margin-top:5px;}
+.stat-icon{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.stat-tile.t-blue .stat-icon{background:var(--primary-100);}
+.stat-tile.t-green .stat-icon{background:var(--good-bg);}
+.stat-tile.t-yellow .stat-icon{background:var(--warn-bg);}
+.stat-tile.t-red .stat-icon{background:var(--bad-bg);}
+.dept-icon{width:42px;height:42px;border-radius:50%;background:var(--primary-100);display:flex;align-items:center;justify-content:center;font-size:19px;flex:none;}
+
+/* ---------- BUDGET CARDS ---------- */
+.budget-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;}
+.budget-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow:hidden;}
+.budget-card-top{padding:20px 20px 16px;}
+.budget-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px;}
+.budget-name{font-size:15px;font-weight:700;color:var(--text-1);}
+.budget-name-sub{font-size:11px;color:var(--text-3);margin-top:3px;font-weight:400;}
+.arrow-btn{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text-2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;transition:transform .2s,background .2s;}
+.arrow-btn:hover{background:var(--primary-100);color:var(--primary-600);}
+.arrow-btn.open{transform:rotate(180deg);background:var(--primary-100);color:var(--primary-600);}
+.budget-amounts{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;}
+.budget-executed{font-size:20px;font-weight:800;color:var(--primary);font-variant-numeric:tabular-nums;}
+.budget-total{font-size:12px;color:var(--text-3);font-variant-numeric:tabular-nums;}
+.bar-track{height:10px;border-radius:6px;background:var(--surface-2);border:1px solid var(--border);overflow:hidden;}
+.bar-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--primary),#5b93e8);}
+.budget-pct-row{display:flex;justify-content:space-between;margin-top:8px;font-size:11.5px;color:var(--text-3);}
+.budget-pct-row b{color:var(--text-1);font-weight:700;}
+.budget-detail{max-height:0;overflow:hidden;transition:max-height .25s ease;background:var(--surface-2);border-top:1px solid var(--border);}
+.budget-detail.open{max-height:520px;}
+.budget-detail-inner{padding:16px 20px 18px;}
+.detail-row{margin-bottom:11px;}
+.detail-row:last-child{margin-bottom:0;}
+.detail-row-head{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:5px;}
+.detail-row-head .dname{color:var(--text-2);font-weight:500;}
+.detail-row-head .damt{color:var(--text-3);font-variant-numeric:tabular-nums;}
+.detail-bar-track{height:7px;border-radius:5px;background:var(--border);overflow:hidden;position:relative;}
+.detail-bar-fill{height:100%;border-radius:5px;background:var(--primary-600);}
+.detail-pct{font-size:10.5px;color:var(--text-3);margin-top:3px;text-align:right;font-variant-numeric:tabular-nums;}
+
+/* ---------- KPI CARDS (legacy, still used by any raw card refs) ---------- */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:14px;}
+.kpi-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:16px 18px;border-left:4px solid var(--gray-border);}
+.kpi-card.s-green{border-left-color:var(--good);}
+.kpi-card.s-yellow{border-left-color:var(--warn);}
+.kpi-card.s-red{border-left-color:var(--bad);}
+.kpi-card.s-gray{border-left-color:var(--gray-border);}
+.kpi-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:12px;}
+.kpi-name{font-size:13.5px;font-weight:700;color:var(--text-1);line-height:1.4;}
+.kpi-dept{font-size:10.5px;color:var(--text-3);margin-top:3px;font-weight:400;}
+.status-pill{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:20px;white-space:nowrap;}
+.status-pill .dot{width:6px;height:6px;border-radius:50%;}
+.status-pill.s-green{background:var(--good-bg);color:var(--good-text);border:1px solid var(--good-border);}
+.status-pill.s-green .dot{background:var(--good);}
+.status-pill.s-yellow{background:var(--warn-bg);color:var(--warn-text);border:1px solid var(--warn-border);}
+.status-pill.s-yellow .dot{background:var(--warn);}
+.status-pill.s-red{background:var(--bad-bg);color:var(--bad-text);border:1px solid var(--bad-border);}
+.status-pill.s-red .dot{background:var(--bad);}
+.status-pill.s-gray{background:var(--gray-bg);color:var(--gray-text);border:1px solid var(--gray-border);}
+.status-pill.s-gray .dot{background:var(--gray);}
+.kpi-vals{display:flex;gap:18px;margin-bottom:10px;}
+.kpi-val-item .kv-label{font-size:10px;color:var(--text-3);font-weight:600;margin-bottom:2px;}
+.kpi-val-item .kv-num{font-size:15px;font-weight:700;color:var(--text-1);font-variant-numeric:tabular-nums;}
+.kpi-progress-track{height:7px;border-radius:5px;background:var(--surface-2);border:1px solid var(--border);overflow:hidden;margin-bottom:9px;}
+.kpi-progress-fill{height:100%;border-radius:5px;}
+.kpi-progress-fill.s-green{background:var(--good);}
+.kpi-progress-fill.s-yellow{background:var(--warn);}
+.kpi-progress-fill.s-red{background:var(--bad);}
+.kpi-progress-fill.s-gray{background:var(--gray-border);}
+.kpi-alarm{font-size:11px;padding:7px 10px;border-radius:8px;line-height:1.5;display:flex;gap:6px;}
+.kpi-alarm.s-green{background:var(--good-bg);color:var(--good-text);}
+.kpi-alarm.s-yellow{background:var(--warn-bg);color:var(--warn-text);}
+.kpi-alarm.s-red{background:var(--bad-bg);color:var(--bad-text);}
+.kpi-alarm.s-gray{background:var(--gray-bg);color:var(--gray-text);}
+
+/* ---------- DASHBOARD CATEGORY SUMMARY TILES (NEW: 6 tiles, one per category) ---------- */
+.cat-summary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;}
+.cat-summary-tile{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:16px 18px;cursor:pointer;transition:box-shadow .15s,transform .15s;}
+.cat-summary-tile:hover{box-shadow:var(--shadow);transform:translateY(-2px);}
+.cst-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;}
+.cst-name{font-size:14.5px;font-weight:700;color:var(--text-1);}
+.cst-count{font-size:10.5px;color:var(--text-3);font-weight:600;background:var(--surface-2);border:1px solid var(--border);padding:2px 8px;border-radius:20px;}
+.cst-rate{font-size:24px;font-weight:800;color:var(--text-1);font-variant-numeric:tabular-nums;margin-bottom:8px;}
+.cst-rate-label{font-size:10.5px;color:var(--text-3);font-weight:600;margin-left:6px;}
+.cst-dots{display:flex;gap:10px;flex-wrap:wrap;}
+.cst-dot{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--text-2);}
+.cst-dot .d{width:8px;height:8px;border-radius:50%;}
+.cst-dot.green .d{background:var(--good);} .cst-dot.yellow .d{background:var(--warn);} .cst-dot.red .d{background:var(--bad);} .cst-dot.gray .d{background:var(--gray);}
+.cst-bar-track{height:6px;border-radius:5px;background:var(--surface-2);border:1px solid var(--border);overflow:hidden;display:flex;margin-top:10px;}
+.cst-bar-seg{height:100%;}
+
+/* ---------- BUTTONS / FORM ---------- */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;border:1px solid transparent;white-space:nowrap;transition:opacity .15s,background .15s;}
+.btn-primary{background:var(--primary);color:#fff;}
+.btn-primary:hover{background:var(--primary-600);}
+.btn-outline{background:var(--surface);color:var(--text-2);border-color:var(--border-strong);}
+.btn-outline:hover{background:var(--surface-2);}
+.btn-ghost{background:transparent;color:var(--text-3);border-color:transparent;}
+.btn-ghost:hover{background:var(--surface-2);color:var(--text-2);}
+.btn-danger-o{background:var(--bad-bg);color:var(--bad-text);border-color:var(--bad-border);}
+.btn-lock{background:var(--violet-bg);color:var(--violet-text);border-color:var(--violet-border);}
+.btn-sm{padding:6px 11px;font-size:11.5px;border-radius:7px;}
+.btn:disabled,.btn[disabled]{opacity:.45;cursor:not-allowed;}
+.input,.select,.textarea{background:var(--surface);border:1px solid var(--border-strong);border-radius:8px;padding:8px 11px;font-size:12.5px;color:var(--text-1);width:100%;}
+.textarea{resize:vertical;min-height:52px;line-height:1.5;}
+.input:focus,.select:focus,.textarea:focus{outline:none;border-color:var(--primary);}
+.input:disabled,.select:disabled,.textarea:disabled{background:var(--surface-2);color:var(--text-3);cursor:not-allowed;}
+.field{display:flex;flex-direction:column;gap:5px;}
+.field label{font-size:10.5px;font-weight:700;color:var(--text-3);letter-spacing:.3px;}
+.lock-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;color:var(--violet-text);background:var(--violet-bg);border:1px solid var(--violet-border);padding:2px 8px;border-radius:20px;margin-left:6px;white-space:nowrap;}
+.lock-badge.input-lock{color:var(--warn-text);background:var(--warn-bg);border-color:var(--warn-border);}
+
+/* ---------- TABS (pill filters) ---------- */
+.pill-tabs{display:flex;gap:7px;flex-wrap:wrap;}
+.pill-tab{padding:8px 15px;border-radius:20px;font-size:12.5px;font-weight:600;color:var(--text-2);background:var(--surface);border:1px solid var(--border-strong);cursor:pointer;}
+.pill-tab:hover{background:var(--surface-2);}
+.pill-tab.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+
+/* ---------- TABLE CARD ---------- */
+.table-card{background:transparent;border:none;border-radius:0;box-shadow:none;overflow:visible;}
+.table-card .table-toolbar{padding-left:0;padding-right:0;}
+.table-card .table-scroll{border:1px solid var(--border);border-radius:var(--radius-md);overflow-x:auto;}
+.table-toolbar{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:space-between;}
+.toolbar-left{display:flex;gap:8px;flex-wrap:wrap;}
+.toolbar-right{display:flex;gap:8px;flex-wrap:wrap;}
+.table-scroll{overflow-x:auto;}
+table.data-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:760px;}
+#kd-table-block table.data-table{table-layout:fixed;width:100%;min-width:1260px;}
+table.data-table th{background:var(--surface-2);color:var(--text-2);font-weight:700;text-align:left;padding:11px 13px;border-bottom:1px solid var(--border);font-size:11.5px;white-space:nowrap;}
+table.data-table th .sub-th{display:block;font-size:9.5px;color:var(--primary-600);font-weight:800;margin-top:2px;}
+table.data-table td{padding:10px 13px;border-bottom:1px solid var(--border);vertical-align:middle;color:var(--text-2);}
+table.data-table tr:last-child td{border-bottom:none;}
+table.data-table tr:hover td{background:var(--surface-2);}
+.cell-strong{color:var(--text-1);font-weight:600;}
+.cell-input{width:88px;padding:5px 8px;border-radius:6px;border:1px solid var(--border-strong);background:var(--surface);font-size:12px;color:var(--text-1);}
+.cell-input.wide{width:100%;min-width:150px;}
+.cell-input.qtr{width:64px;}
+.cell-input.qtr.final-q{border-color:var(--primary);border-width:2px;font-weight:700;background:var(--primary-50);}
+/* 지표체계 및 지표관리 표: 전년실적 칸 추가로 인해 각 요소 크기·간격을 소폭 축소 */
+#kd-table-block table.data-table th, #ind-table-block table.data-table th{padding:8px 9px;font-size:10.8px;}
+#kd-table-block table.data-table td, #ind-table-block table.data-table td{padding:7px 9px;}
+#kd-table-block .cell-input, #ind-table-block .cell-input{width:78px;padding:4px 6px;font-size:11.5px;}
+#kd-table-block .cell-input.wide, #ind-table-block .cell-input.wide{min-width:130px;}
+#kd-table-block .cell-input.qtr, #ind-table-block .cell-input.qtr{width:54px;padding:4px 5px;}
+#kd-table-block .select, #ind-table-block .select{padding:4px 6px;font-size:11px;}
+#kd-table-block .computed-val, #ind-table-block .computed-val{padding:4px 7px;font-size:11px;}
+#kd-table-block .name-link-row, #ind-table-block .name-link-row{gap:9px;margin-top:4px;}
+#kd-table-block .name-link-row .sub-toggle, #kd-table-block .name-link-row .strategy-toggle{font-size:10px;}
+#kd-table-block .toolbar-left, #ind-table-block .toolbar-left,
+#kd-table-block .toolbar-right, #ind-table-block .toolbar-right{gap:6px;}
+.cat-tag{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:6px;background:var(--primary-100);color:var(--primary-600);white-space:nowrap;}
+.computed-val{display:inline-block;font-weight:700;color:var(--text-1);background:var(--surface-2);border:1px dashed var(--border-strong);border-radius:6px;padding:5px 9px;font-size:12px;font-variant-numeric:tabular-nums;}
+.sub-toggle{display:block;margin-top:5px;background:none;border:none;color:var(--primary);font-size:10.5px;font-weight:700;cursor:pointer;padding:0;}
+.sub-toggle:hover{text-decoration:underline;}
+.name-link-row{margin-top:5px;display:flex;gap:12px;flex-wrap:wrap;}
+.name-link-row .sub-toggle,.name-link-row .strategy-toggle{display:inline-block;margin-top:0;background:none;border:none;color:var(--primary);font-size:10.5px;font-weight:700;cursor:pointer;padding:0;}
+.name-link-row .sub-toggle:hover,.name-link-row .strategy-toggle:hover{text-decoration:underline;}
+.sub-row td{background:var(--surface-2)!important;}
+.sub-panel{padding:2px 0 2px;}
+.sub-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 8px;font-size:11.5px;font-weight:700;color:var(--text-2);flex-wrap:wrap;}
+.sub-hint{font-weight:400;color:var(--text-3);font-size:10.5px;margin-left:8px;}
+.weight-status{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap;}
+.weight-status.ok{background:var(--good-bg);color:var(--good-text);}
+.weight-status.warn{background:var(--warn-bg);color:var(--warn-text);}
+table.sub-table{border-collapse:collapse;font-size:11.5px;margin:0 16px;width:calc(100% - 32px);background:var(--surface);border-radius:10px;overflow:hidden;border:1px solid var(--border);}
+table.sub-table th{background:var(--bg-soft);color:var(--text-3);font-weight:700;text-align:left;padding:7px 10px;font-size:10.5px;border-bottom:1px solid var(--border);}
+table.sub-table td{padding:6px 10px;border-bottom:1px solid var(--border);background:var(--surface);}
+table.sub-table tr:last-child td{border-bottom:none;}
+.required-mark{color:var(--bad-text);margin-left:2px;font-weight:800;}
+.cell-input.input-error{border-color:var(--bad-border);background:var(--bad-bg);}
+.formula-input{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;}
+.evidence-btn{background:none;border:1px dashed var(--border-strong);color:var(--text-3);border-radius:6px;padding:4px 7px;font-size:10.5px;cursor:pointer;white-space:nowrap;}
+.evidence-btn:hover{background:var(--surface-2);color:var(--text-2);}
+.evidence-list{font-size:10px;color:var(--text-3);margin-top:4px;line-height:1.6;}
+.qual-row td{background:var(--teal-bg)!important;}
+.strategy-link-row td{background:var(--primary-50)!important;}
+.type-tag{font-size:9.5px;font-weight:700;padding:1px 7px;border-radius:5px;white-space:nowrap;}
+.type-tag.type-qual{background:var(--teal-bg);color:var(--teal-text);}
+.type-tag.type-quant{background:var(--primary-100);color:var(--primary-600);}
+.qual-panel{padding:14px 16px 16px;display:flex;gap:16px;flex-wrap:wrap;}
+.qual-panel .field{min-width:200px;flex:1;}
+.qtr-target-label{font-size:9.5px;color:var(--text-3);font-weight:700;margin-bottom:4px;white-space:nowrap;}
+
+/* ---------- Quarterly mini achievement bar (inline in cell) ---------- */
+.kpi-progress-track.mini{height:5px;margin-bottom:3px;margin-top:4px;}
+.qtr-bar-mini-val{font-size:9.5px;color:var(--text-3);font-variant-numeric:tabular-nums;}
+
+/* ---------- 정성지표: 완성도(5단계)/진척도(3단계) 라디오 ---------- */
+.grade-radio-group{display:flex;flex-wrap:wrap;gap:10px;}
+.grade-radio-opt{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--text-2);cursor:pointer;padding:2px 5px;border-radius:5px;}
+.grade-radio-opt:hover{background:var(--surface-2);}
+.grade-radio-opt.sel{background:var(--teal-bg);color:var(--teal-text);font-weight:700;}
+.grade-radio-opt input{margin:0;}
+.status-radio-group{display:flex;gap:10px;flex-wrap:wrap;}
+.status-radio-opt{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--text-2);cursor:pointer;}
+.status-radio-opt.sel{color:var(--primary-600);font-weight:700;}
+.status-radio-opt input{margin:0;}
+.half-target-cell{vertical-align:top;}
+/* ---------- 핸들(슬라이더) 형태 등급/옵션 선택 ---------- */
+.handle-drop-wrap{display:flex;flex-direction:column;gap:6px;min-width:112px;}
+.handle-drop-wrap.plain-drop{min-width:220px;}
+.handle-drop-wrap.grade-drop{min-width:0;}
+.handle-track{position:relative;width:100%;height:5px;border-radius:4px;background:linear-gradient(90deg,var(--bad-border),var(--warn-border),var(--good-border));}
+.handle-track.plain{background:var(--border-strong);}
+.handle-thumb{position:absolute;top:50%;width:13px;height:13px;border-radius:50%;background:var(--primary-600);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--primary-600);transform:translate(-50%,-50%);pointer-events:none;transition:left .15s;}
+.handle-select{width:100%;font-size:11px;font-weight:700;color:var(--teal-text);background:var(--teal-bg);border:1px solid var(--teal-border);border-radius:6px;padding:4px 6px;cursor:pointer;}
+.handle-select:disabled{opacity:.6;cursor:not-allowed;}
+/* ---------- 정성지표 전략체계 연계 패널 ---------- */
+.strategy-link-panel{padding:12px 16px 16px;}
+.strategy-link-head{font-size:12px;font-weight:800;color:var(--text-1);margin-bottom:10px;}
+.strategy-link-head .sub-hint{font-weight:400;color:var(--text-3);font-size:10.5px;margin-left:6px;}
+.strategy-handle-grid{display:grid;grid-template-columns:repeat(4,minmax(160px,1fr));gap:14px;}
+.strategy-handle-row{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:10px 12px;}
+.strategy-handle-row label{display:block;font-size:10.5px;font-weight:700;color:var(--text-2);margin-bottom:7px;}
+/* ---------- 발전계획 전략방향 및 과제관리 탭 ---------- */
+.strategy-manage-panel{padding:4px 2px 18px;}
+.strategy-manage-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.strategy-manage-col{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:12px;min-height:160px;}
+.strategy-manage-col-head{font-size:11.5px;font-weight:800;color:var(--text-1);margin-bottom:8px;padding-bottom:7px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.strategy-manage-item{display:flex;align-items:center;gap:6px;padding:6px 7px;border-radius:6px;font-size:11.5px;cursor:pointer;margin-bottom:3px;}
+.strategy-manage-item:hover{background:var(--surface-2);}
+.strategy-manage-item.active{background:var(--primary-100);color:var(--primary-600);font-weight:700;}
+.strategy-manage-item input.cell-input{flex:1;font-size:11.5px;}
+.strategy-manage-item .sm-del{flex-shrink:0;}
+.strategy-manage-add{width:100%;margin-top:6px;}
+/* ---------- PDCA 정성지표 보완점/향후추진계획 ---------- */
+.qual-pdca-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.qual-pdca-col{display:flex;flex-direction:column;gap:4px;}
+.qual-pdca-head{font-size:10.5px;font-weight:800;color:var(--teal-text);background:var(--teal-bg);border-radius:5px;padding:2px 7px;display:inline-block;width:fit-content;margin-bottom:2px;}
+.qual-pdca-col label{font-size:10px;font-weight:700;color:var(--text-3);}
+.qual-pdca-col textarea{min-height:64px;}
+.half-summary-cell{vertical-align:top;}
+.half-status-pill{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:20px;margin:3px 0;background:var(--gray-bg);color:var(--gray-text);}
+.half-status-pill.st-done{background:var(--good-bg);color:var(--good-text);}
+.half-status-pill.st-progress{background:var(--warn-bg);color:var(--warn-text);}
+.half-grade-badge{display:block;font-size:11px;font-weight:700;padding:3px 0;}
+.half-grade-badge.s-green{color:var(--good-text);}
+.half-grade-badge.s-yellow{color:var(--warn-text);}
+.half-grade-badge.s-red{color:var(--bad-text);}
+.half-grade-badge.s-gray{color:var(--gray-text);}
+.half-panel{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;}
+.half-form{flex:1;min-width:320px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px 16px;}
+.half-form-head{font-size:12.5px;font-weight:800;color:var(--text-1);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+.half-form .field-row{margin-bottom:10px;}
+.half-form .field-row label{display:block;font-size:11px;font-weight:700;color:var(--text-2);margin-bottom:5px;}
+.half-form .field-row .sub-hint{font-weight:400;color:var(--text-3);margin-left:6px;}
+.half-form .field-row.full textarea{width:100%;min-height:50px;}
+
+/* ---------- PDCA ---------- */
+.pdca-controls{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;padding:16px 18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);margin-bottom:18px;}
+.pdca-controls .field{width:150px;}
+.pdca-note{margin-left:auto;font-size:11px;color:var(--text-3);text-align:right;line-height:1.6;}
+.pdca-ind-tabs{margin-bottom:16px;}
+table.pdca-table{width:100%;border-collapse:collapse;font-size:12px;min-width:1180px;}
+table.pdca-table th{padding:9px 10px;text-align:center;font-weight:700;font-size:10.5px;border:1px solid var(--border);color:var(--text-2);}
+table.pdca-table td{padding:8px 9px;border:1px solid var(--border);vertical-align:top;font-size:12px;color:var(--text-2);}
+.ph-plan{background:var(--primary-100);color:var(--primary-600);}
+.ph-do{background:var(--good-bg);color:var(--good-text);}
+.ph-sensor{background:var(--warn-bg);color:var(--warn-text);}
+.ph-check{background:var(--bad-bg);color:var(--bad-text);}
+.ph-analyze{background:var(--violet-bg);color:var(--violet-text);}
+.ph-act{background:var(--teal-bg);color:var(--teal-text);}
+.cell-plan{background:color-mix(in srgb, var(--primary-100) 42%, var(--surface) 58%);}
+.cell-do{background:color-mix(in srgb, var(--good-bg) 42%, var(--surface) 58%);}
+.cell-sensor{background:color-mix(in srgb, var(--warn-bg) 42%, var(--surface) 58%);}
+.cell-analyze{background:color-mix(in srgb, var(--violet-bg) 42%, var(--surface) 58%);}
+.cell-act{background:color-mix(in srgb, var(--teal-bg) 42%, var(--surface) 58%);}
+.check-tag{display:block;text-align:center;font-weight:700;border-radius:7px;padding:6px 4px;font-size:11px;}
+.attach-list{display:flex;flex-direction:column;gap:5px;margin-top:6px;}
+.attach-chip{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--surface);border:1px solid var(--border-strong);border-radius:7px;padding:4px 8px;font-size:10.5px;color:var(--text-2);}
+.attach-chip button{border:none;background:none;color:var(--bad-text);cursor:pointer;font-size:12px;line-height:1;padding:0;}
+.attach-summary-note{font-size:10px;color:var(--text-3);margin-top:4px;}
+.deadline-row{display:flex;align-items:center;gap:6px;margin-top:6px;}
+.deadline-row label{font-size:9.5px;color:var(--text-3);font-weight:700;white-space:nowrap;}
+.deadline-row input{padding:4px 6px;font-size:10.5px;border-radius:6px;border:1px solid var(--border-strong);flex:1;}
+
+/* ---------- 관리 필요 지표 패널 (PDCA) ---------- */
+.manage-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:18px;}
+.manage-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:14px 16px;}
+.manage-card.red{border-left:4px solid var(--bad);}
+.manage-card.gray{border-left:4px solid var(--gray-border);}
+.manage-card.teal{border-left:4px solid var(--teal-border);}
+.manage-card h4{font-size:12.5px;font-weight:700;color:var(--text-1);margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;}
+.manage-card h4 .mc-cnt{font-size:10.5px;color:var(--text-3);font-weight:600;}
+.manage-item{font-size:11.5px;color:var(--text-2);padding:6px 0;border-bottom:1px solid var(--border);}
+.manage-item:last-child{border-bottom:none;}
+.manage-item b{color:var(--text-1);}
+.manage-item .reason{display:block;color:var(--text-3);font-size:10.5px;margin-top:2px;}
+.manage-more{font-size:10.5px;color:var(--text-3);padding-top:6px;font-weight:600;}
+.manage-empty{font-size:11.5px;color:var(--text-3);padding:4px 0;}
+
+/* ---------- MODAL ---------- */
+.modal-overlay{position:fixed;inset:0;background:rgba(10,16,32,0.46);display:none;align-items:center;justify-content:center;z-index:200;padding:20px;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:22px 24px;width:100%;max-width:380px;}
+.modal-box h3{font-size:15px;font-weight:800;margin-bottom:14px;}
+.modal-box .field{margin-bottom:12px;}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;}
+
+/* ---------- STRUCTURE PAGE ---------- */
+.struct-cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;}
+.cat-def-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px 16px;box-shadow:var(--shadow-sm);}
+.cat-def-card .cdc-name{font-size:13.5px;font-weight:700;color:var(--text-1);margin-bottom:4px;}
+.cat-def-card .cdc-desc{font-size:11px;color:var(--text-3);margin-bottom:10px;min-height:28px;}
+.cat-def-card .cdc-foot{display:flex;justify-content:space-between;align-items:center;}
+.cat-def-card .cdc-count{font-size:11px;color:var(--text-3);font-weight:600;}
+.empty-row{text-align:center;padding:34px 10px;color:var(--text-3);font-size:12.5px;}
+
+/* ---------- 통합 실적보고서 ---------- */
+.report-row-sel td{background:var(--primary-100)!important;}
+.report-modal-box{max-width:900px;width:100%;max-height:92vh;display:flex;flex-direction:column;padding:0;overflow:hidden;}
+.report-modal-head{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--border);flex:none;}
+.report-modal-head h3{font-size:15.5px;font-weight:800;color:var(--text-1);}
+.report-modal-actions{display:flex;gap:8px;}
+.report-modal-box #report-output{overflow-y:auto;padding:22px;background:var(--surface-2);flex:1;}
+.report-a4{background:#fff;color:#111;max-width:794px;min-height:1000px;margin:0 auto 28px;box-shadow:var(--shadow);border-radius:4px;padding:52px 56px;font-size:12.5px;line-height:1.7;}
+.report-a4 .rpt-title{font-size:19px;font-weight:800;color:#0f1830;margin-bottom:2px;}
+.report-a4 .rpt-sub{font-size:11px;color:#6a7590;margin-bottom:22px;}
+.report-a4 table{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:12px;}
+.report-a4 table th{background:#f2f4f9;color:#44506e;text-align:left;padding:7px 10px;border:1px solid #dde3ef;font-size:11px;width:120px;}
+.report-a4 table td{padding:7px 10px;border:1px solid #dde3ef;}
+.report-a4 .rpt-section{font-size:13px;font-weight:800;color:#0f1830;margin:18px 0 8px;padding-top:6px;border-top:2px solid #0f1830;}
+.report-a4 .rpt-box{background:#f7f9fd;border:1px solid #e2e7f2;border-radius:8px;padding:12px 14px;min-height:40px;white-space:pre-wrap;}
+.report-a4 .rpt-files{margin-top:8px;font-size:11.5px;color:#44506e;}
+.report-a4 .rpt-files li{margin-bottom:3px;}
+.report-a4 .rpt-half-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;}
+.report-a4 .rpt-half-head{font-size:10.5px;font-weight:800;color:#0f766e;background:#ccfbf1;border-radius:5px;padding:2px 8px;display:inline-block;margin-bottom:6px;}
+.report-empty{padding:60px 20px;text-align:center;color:var(--text-3);font-size:13px;}
+@media print{
+  body *{visibility:hidden;}
+  #report-output, #report-output *{visibility:visible;}
+  #report-output{position:absolute;left:0;top:0;width:100%;}
+  .report-a4{margin:0;box-shadow:none;max-width:none;width:100%;break-after:page;}
+  .report-a4:last-child{break-after:auto;}
+  @page{size:A4;margin:14mm;}
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:960px){
+  .sidebar{position:static;height:auto;width:100%;flex-direction:row;overflow-x:auto;overflow-y:hidden;}
+  .side-logo{border-bottom:none;border-right:1px solid var(--navy-line);padding:16px 18px;flex:none;}
+  .side-logo-title{font-size:14px;}
+  .side-logo-sub{display:none;}
+  .side-nav{display:flex;padding:8px;gap:4px;flex:none;}
+  .side-nav-label{display:none;}
+  .nav-item{flex-direction:column;gap:3px;padding:8px 12px;font-size:11px;margin-bottom:0;}
+  .side-foot{display:none;}
+  .app{flex-direction:column;}
+  .content{padding:18px 16px 60px;}
+  .topbar{padding:14px 16px;}
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+  .pdca-controls .field{width:120px;}
+  .report-modal-box{max-width:100%;max-height:100vh;}
+}
+@media (max-width:520px){
+  .stat-row{grid-template-columns:1fr 1fr;}
+  .kpi-grid{grid-template-columns:1fr;}
+  .budget-grid{grid-template-columns:1fr;}
+  .cat-summary-grid{grid-template-columns:1fr;}
+  .half-panel{flex-direction:column;}
+  .half-form{min-width:0;width:100%;}
+}
+</style>
+</head>
+<body>
+
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="side-logo">
+      <div class="side-logo-eyebrow">Performance Management</div>
+      <div class="side-logo-title">통합 성과관리<br>시스템</div>
+      <div class="side-logo-sub">Institutional Research · 2026학년도</div>
+    </div>
+    <nav class="side-nav">
+      <div class="side-nav-label">성과관리</div>
+      <div class="nav-item active" data-page="dashboard"><span class="nav-icon">◆</span><span>총괄 대시보드</span></div>
+      <div class="nav-item" data-page="structure"><span class="nav-icon">▦</span><span>지표체계 및 KPI 관리</span></div>
+      <div class="nav-item" data-page="indicators"><span class="nav-icon">▤</span><span>지표 관리</span></div>
+      <div class="nav-item" data-page="pdca"><span class="nav-icon">↻</span><span>PDCA 환류</span></div>
+      <div class="nav-item" data-page="report"><span class="nav-icon">📄</span><span>통합 실적보고서</span></div>
+    </nav>
+    <div class="side-foot">전주대학교 정책사업지원실<br>통합 성과관리 시스템 v1.0</div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title" id="page-title">총괄 대시보드</div>
+      <div class="topbar-right">
+        <span class="cloud-sync-badge" id="cloud-sync-badge" style="display:none"></span>
+        <span class="org-badge">전주대학교 정책사업지원실</span>
+        <span class="year-badge">2026학년도</span>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- ================= DASHBOARD ================= -->
+      <section class="page active" id="page-dashboard">
+        <div class="section-head">
+          <div class="section-title">총괄 대시보드</div>
+          <div class="section-desc">예산 집행 현황과 4대 지표 영역의 성과를 한눈에 확인합니다</div>
+        </div>
+
+        <div class="stat-row" id="dash-stats"></div>
+
+        <div class="block">
+          <div class="block-top">
+            <div class="block-title">예산 집행 현황 <span class="count" id="budget-dept-count"></span></div>
+            <div class="block-note">화살표를 눌러 세부 집행내역을 확인하세요</div>
+          </div>
+          <div class="budget-grid" id="budget-grid"></div>
+        </div>
+
+        <div class="block">
+          <div class="block-top">
+            <div class="block-title">영역별 성과 요약 <span class="count" id="cat-summary-count"></span></div>
+            <div class="block-note">타일을 누르면 지표 관리에서 해당 영역을 바로 확인합니다</div>
+          </div>
+          <div class="cat-summary-grid" id="dashboard-categories"></div>
+        </div>
+      </section>
+
+      <!-- ================= 지표체계 및 KPI 관리 ================= -->
+      <section class="page" id="page-structure">
+        <div class="section-head">
+          <div class="section-title">지표체계 및 KPI 관리</div>
+          <div class="section-desc">영역(필터) 체계 관리 · KPI 정의 등록/수정 · 분기별 목표값 설정 · 지표확정/잠금 · 삭제 이력 관리</div>
+        </div>
+
+        <div class="block">
+          <div class="block-top">
+            <div class="block-title">지표 체계 (영역 필터) <span class="count" id="cat-count"></span></div>
+            <button class="btn btn-outline btn-sm" id="cat-add-btn">＋ 영역 추가</button>
+          </div>
+          <div class="struct-cat-grid" id="cat-grid"></div>
+        </div>
+
+        <div class="block">
+          <div class="block-top">
+            <div class="block-title">정성지표 정의 안내</div>
+          </div>
+          <div class="block-note" style="background:var(--teal-bg);color:var(--teal-text);padding:12px 16px;border-radius:10px;line-height:1.7">
+            💡 영역(공시·기관평가인증·목표관리·발전계획)과 별개로 각 지표는 <b>유형</b> 드롭다운에서 <b>정량지표/정성지표</b>를 선택하며, 선택에 따라 입력 화면이 자동으로 바뀝니다. 정성지표(아래 표에서 연한 녹색으로 표시)는 만족도 조사처럼 점수로 집계되는 지표가 아니라 과정의 충실한 이행 정도를 평가하는 지표로, <b>상반기/하반기</b> 2개 구간으로 나누어 목표 완성도를 <b>드롭다운 핸들</b>에서 <b>5단계(매우우수5~매우미흡1)</b> 중 선택하며, 하반기 목표가 최종 목표값이 됩니다. 모든 지표는 지표명 하단의 <b>발전계획 연계</b> 링크를 눌러 대학 <b>발전계획의 전략방향·전략과제·세부과제·실행과제</b>를 드롭다운에서 선택·연계할 수 있고, <b>하위지표 관리</b> 링크를 눌러 하위지표를 등록·수정할 수 있습니다. 전략체계 자체는 <b>전략방향 및 과제관리</b> 탭에서 관리합니다. 정성지표 실적 입력 시에는 진척도(완료/진행중/미시행)·완성도(5단계)·추진경과·추진성과를 <b>지표 관리</b> 페이지에서 반기별 버튼으로 입력하고, <b>보완점·향후추진계획</b>은 <b>PDCA 환류</b> 페이지에서 반기별로 기록합니다.
+          </div>
+        </div>
+
+        <div class="block" style="margin-bottom:16px">
+          <div class="pill-tabs" id="kd-filter-tabs"></div>
+        </div>
+
+        <div class="block" id="kd-table-block">
+          <div class="table-card">
+            <div class="table-toolbar">
+              <div class="toolbar-left">
+                <input class="input" id="kd-search-input" placeholder="지표명 검색" style="width:180px">
+                <button class="btn btn-outline btn-sm" id="kd-search-btn">🔍 검색</button>
+              </div>
+              <div class="toolbar-right">
+                <button class="btn btn-outline btn-sm" id="kd-add-btn">＋ 지표 추가</button>
+                <button class="btn btn-primary btn-sm" id="kd-save-btn">💾 저장</button>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr>
+                  <th style="width:50px">ID</th><th style="width:136px">영역</th><th style="width:90px">유형</th><th style="width:190px">지표명</th>
+                  <th style="width:52px">단위</th><th style="width:84px">방향</th>
+                  <th style="width:68px">전년실적</th>
+                  <th style="width:70px">기준값</th>
+                  <th style="width:58px">1분기<br>목표</th><th style="width:58px">2분기<br>목표</th><th style="width:58px">3분기<br>목표</th>
+                  <th style="width:66px">4분기<br>목표<span class="required-mark">*</span><span class="sub-th">(최종값)</span></th>
+                  <th style="width:106px">담당부서</th><th style="width:86px">확정/잠금</th><th style="width:48px">삭제</th>
+                </tr></thead>
+                <tbody id="kd-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="block" id="kd-stratmgmt-block" style="display:none">
+          <div class="block-top">
+            <div class="block-title">발전계획 전략방향 및 과제관리</div>
+            <div class="block-note">전략방향 → 전략과제 → 세부과제 → 실행과제 4단계 체계를 관리합니다. 각 항목을 클릭하면 하위 목록이 갱신됩니다.</div>
+          </div>
+          <div class="table-card">
+            <div class="strategy-manage-panel" id="strategy-manage-root"></div>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-top">
+            <div class="block-title">삭제 이력 <span class="count" id="del-count"></span></div>
+            <div class="block-note">삭제된 지표는 여기로 이동하며 복원할 수 있습니다</div>
+          </div>
+          <div class="table-card">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr>
+                  <th style="width:56px">ID</th><th style="width:120px">영역</th><th>지표명</th>
+                  <th style="width:90px">목표값</th><th style="width:150px">삭제일시</th><th style="width:90px">복원</th>
+                </tr></thead>
+                <tbody id="del-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= INDICATORS (지표 관리) ================= -->
+      <section class="page" id="page-indicators">
+        <div class="section-head">
+          <div class="section-title">지표 관리</div>
+          <div class="section-desc">영역별 지표 현황 조회 · 분기별 실적입력(4분기=최종값) · 예측치 입력 · 하위지표 실적입력</div>
+        </div>
+
+        <div class="block" style="margin-bottom:16px">
+          <div class="pill-tabs" id="ind-filter-tabs"></div>
+        </div>
+
+        <div class="table-card" id="ind-table-block">
+          <div class="table-toolbar">
+            <div class="toolbar-left">
+              <select class="select" id="ind-search-field" style="width:120px">
+                <option value="name">지표명</option>
+                <option value="dept">담당부서</option>
+              </select>
+              <input class="input" id="ind-search-input" placeholder="검색어를 입력하세요" style="width:200px">
+              <button class="btn btn-outline btn-sm" id="ind-search-btn">🔍 조회</button>
+            </div>
+            <div class="toolbar-right">
+              <button class="btn btn-primary btn-sm" id="ind-save-btn">💾 지표저장</button>
+              <button class="btn btn-outline btn-sm" id="ind-refresh-btn">↻ 새로고침</button>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr>
+                <th style="width:58px">영역</th><th style="min-width:140px">지표명</th><th style="width:48px">단위</th>
+                <th style="width:62px">전년실적</th>
+                <th style="width:82px">하위지표<br>목표값</th>
+                <th style="width:52px">1분기</th><th style="width:52px">2분기</th><th style="width:52px">3분기</th>
+                <th style="width:62px">4분기<span class="sub-th">(최종값)</span></th>
+                <th style="width:106px">예측치 입력</th>
+                <th style="width:106px">달성비율</th>
+                <th style="width:80px">상태</th><th style="width:134px">경고알람</th><th style="width:106px">담당부서</th>
+                <th style="width:90px">입력잠금</th>
+              </tr></thead>
+              <tbody id="ind-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PDCA 환류 ================= -->
+      <section class="page" id="page-pdca">
+        <div class="section-head section-head-row">
+          <div>
+            <div class="section-title">PDCA 환류</div>
+            <div class="section-desc">8열 병기 표준 인터페이스 · Plan → Do → Sensor → Check → Analyze → Act · SENSOR(예측치)는 지표 관리에서 자동 반영됩니다</div>
+          </div>
+          <button class="btn btn-primary btn-sm" id="pdca-save-btn" style="flex:none">💾 저장</button>
+        </div>
+
+        <div class="pdca-controls">
+          <div class="field">
+            <label>년도</label>
+            <select class="select" id="pdca-year"></select>
+          </div>
+          <div class="field">
+            <label>월</label>
+            <select class="select" id="pdca-month"></select>
+          </div>
+          <button class="btn btn-primary btn-sm" id="pdca-query-btn" style="height:36px">🔍 조회</button>
+          <div class="pdca-note" id="pdca-period-note"></div>
+        </div>
+
+        <div class="block" style="margin-bottom:16px">
+          <div class="pill-tabs" id="pdca-filter-tabs"></div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="pdca-table">
+            <thead>
+              <tr>
+                <th style="background:var(--surface-2);color:var(--text-2);width:150px" rowspan="2">지표</th>
+                <th class="ph-plan" colspan="1">PLAN</th>
+                <th class="ph-do" colspan="3">DO</th>
+                <th class="ph-sensor">SENSOR</th>
+                <th class="ph-check">CHECK</th>
+                <th class="ph-analyze">ANALYZE</th>
+                <th class="ph-act" colspan="2">ACT</th>
+              </tr>
+              <tr>
+                <th class="ph-plan" style="width:90px">② 목표값</th>
+                <th class="ph-do" style="width:90px">③ 실적</th>
+                <th class="ph-do" style="width:90px">전년실적</th>
+                <th class="ph-do" style="width:70px">④ 전년비</th>
+                <th class="ph-sensor" style="width:100px">⑤ 예측치(F)</th>
+                <th class="ph-check" style="width:100px">⑥ 격차(Gap)</th>
+                <th class="ph-analyze" style="width:170px">⑦ 원인분석</th>
+                <th class="ph-act" style="width:180px">⑧ 행정조치 / 조치기한</th>
+                <th class="ph-act" style="width:170px">첨부</th>
+              </tr>
+            </thead>
+            <tbody id="pdca-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="block" style="margin-top:26px">
+          <div class="block-top">
+            <div class="block-title">⚠ 관리 필요 지표 <span class="block-note">(선택한 탭 기준 · 위 표와 중복 표기됩니다)</span></div>
+          </div>
+          <div class="manage-panel" id="pdca-manage-panel"></div>
+        </div>
+      </section>
+
+      <!-- ================= 통합 실적보고서 ================= -->
+      <section class="page" id="page-report">
+        <div class="section-head">
+          <div class="section-title">통합 실적보고서</div>
+          <div class="section-desc">PDCA 환류 데이터를 기반으로 지표별 A4 보고서를 생성합니다 · 지표를 하나 이상 선택(또는 전체 선택)하고 "보고서 생성"을 누르면 하나의 통합 보고서로 합쳐집니다</div>
+        </div>
+        <div class="block" style="margin-bottom:16px">
+          <div class="pill-tabs" id="report-filter-tabs"></div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-toolbar">
+            <div class="toolbar-left">
+              <button class="btn btn-outline btn-sm" id="report-select-all-btn">전체 선택</button>
+              <span class="block-note" id="report-selected-count"></span>
+            </div>
+            <div class="toolbar-right">
+              <button class="btn btn-primary btn-sm" id="report-gen-btn">📄 보고서 생성</button>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr>
+                <th style="width:40px"><input type="checkbox" id="report-select-all-checkbox"></th>
+                <th style="min-width:200px">지표</th>
+                <th style="width:140px">관련부서</th>
+                <th style="width:110px">목표값</th>
+                <th style="width:110px">달성값</th>
+                <th style="width:150px">달성비율</th>
+              </tr></thead>
+              <tbody id="report-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- 공용 모달: PDCA 첨부추가 / 하위지표 근거자료 업로드 -->
+<div class="modal-overlay" id="generic-modal">
+  <div class="modal-box">
+    <h3 id="modal-title">첨부 자료 추가</h3>
+    <div class="field">
+      <label>파일 업로드</label>
+      <input class="input" type="file" id="modal-file-input">
+    </div>
+    <div class="field">
+      <label>자료명</label>
+      <input class="input" type="text" id="modal-name-input" placeholder="예: 2분기 위원회 의결서">
+    </div>
+    <div class="field">
+      <label>관련 근거 (공문번호)</label>
+      <input class="input" type="text" id="modal-docno-input" placeholder="예: 정책사업지원실-1234호">
+    </div>
+    <div class="field">
+      <label>날짜</label>
+      <input class="input" type="date" id="modal-date-input">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline btn-sm" id="modal-cancel-btn">취소</button>
+      <button class="btn btn-primary btn-sm" id="modal-confirm-btn">추가</button>
+    </div>
+  </div>
+</div>
+
+<!-- 통합 실적보고서 팝업 -->
+<div class="modal-overlay" id="report-modal">
+  <div class="modal-box report-modal-box">
+    <div class="report-modal-head">
+      <h3>통합 실적보고서</h3>
+      <div class="report-modal-actions">
+        <button class="btn btn-outline btn-sm" id="report-print-btn">🖨️ PDF로 저장(인쇄)</button>
+        <button class="btn btn-outline btn-sm" id="report-modal-close-btn">✕ 닫기</button>
+      </div>
+    </div>
+    <div id="report-output"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const CATEGORIES = [
+  {key:'disclosure', name:'공시지표', desc:'대학정보공시 연계 지표'},
+  {key:'accredit',    name:'기관평가인증 지표', desc:'대학기관평가인증 준거 연계 지표'},
+  {key:'goal',        name:'목표관리 지표', desc:'부서별 MBO 목표관리 지표'},
+  {key:'devplan',     name:'발전계획 지표', desc:'중장기 발전계획 이행 지표'},
+];
+// 참고: 정량/정성 구분은 더 이상 영역(cat)이 아니라 지표별 '유형(type)' 드롭다운으로 설정합니다.
+
+// ============================================================
+// 발전계획 전략방향 및 과제관리 (전략방향 > 세부과제 > 전략과제 > 실행과제)
+// ============================================================
+let STRATEGY_TREE = [
+  {id:'SD1', name:'초개인화 맞춤형 교육', subs:[
+    {id:'SD1-ST1', name:'지역과 학생 중심 학사체계 재설계', tasks:[
+      {id:'SD1-ST1-PT1', name:'사회 수요를 반영한 학사구조 개편', actions:[{id:'SD1-ST1-PT1-AT1', name:'지역사회 및 산업의 수요에 부합하는 학사구조 및 운영체계 개편'}, {id:'SD1-ST1-PT1-AT2', name:'학생 모집단위 광역화 및 전공선택권 보장'}, {id:'SD1-ST1-PT1-AT3', name:'교내·외 인적/물적자원 재구조화'}]},
+      {id:'SD1-ST1-PT2', name:'학생역량개발 지원, 통합 성과관리', actions:[{id:'SD1-ST1-PT2-AT1', name:'SUPER 핵심역량 및 STAR전공능력 관리 고도화'}, {id:'SD1-ST1-PT2-AT2', name:'빅데이터 기반 초개인화 통합 성과관리 및 맞춤형 추천체계 구축'}]},
+      {id:'SD1-ST1-PT3', name:'에듀테크 기반 실무 교육환경 구축', actions:[{id:'SD1-ST1-PT3-AT1', name:'디지털·하이브리드 교육환경 구축'}, {id:'SD1-ST1-PT3-AT2', name:'지역특화산업 및 특성화 분야 실무 교육환경 구축'}]},
+    ]},
+    {id:'SD1-ST2', name:'적성 기반 맞춤형 교육과정 구축', tasks:[
+      {id:'SD1-ST2-PT1', name:'기초소양교육 강화 및 전공탐색 지원', actions:[{id:'SD1-ST2-PT1-AT1', name:'기초소양교육 강화 및 전공탐색 지원'}]},
+      {id:'SD1-ST2-PT2', name:'연계·융합 및 자기설계 교육과정 지원', actions:[{id:'SD1-ST2-PT2-AT1', name:'연계·융합 및 자기설계 교육과정 운영체계 구축'}, {id:'SD1-ST2-PT2-AT2', name:'국내·외 현장실습 및 학습경험 인정제 운영'}]},
+      {id:'SD1-ST2-PT3', name:'경험 기반 교수·학습 지원 체계 구축', actions:[{id:'SD1-ST2-PT3-AT1', name:'기초·맞춤형 학습역량 강화 프로그램 운영'}, {id:'SD1-ST2-PT3-AT2', name:'경험 기반 교수역량 강화, 혁신 교수법 개발 및 확산'}]},
+    ]},
+    {id:'SD1-ST3', name:'진로 목표기반 진로설계 및 지도', tasks:[
+      {id:'SD1-ST3-PT1', name:'진로지도 및 취·창업 지원 체계 구축', actions:[{id:'SD1-ST3-PT1-AT1', name:'학생 생애주기·수준별 진로지도 및 상담지원 체계 구축'}, {id:'SD1-ST3-PT1-AT2', name:'취·창업 정보 통합관리 및 지원시스템 구축'}]},
+      {id:'SD1-ST3-PT2', name:'학생역량 기반 진로발견 및 진로설계', actions:[{id:'SD1-ST3-PT2-AT1', name:'자기주도 진로발견 콘텐츠 및 진로진단체계 운영'}, {id:'SD1-ST3-PT2-AT2', name:'자기주도형 커리어로드맵 시스템 고도화'}]},
+      {id:'SD1-ST3-PT3', name:'진로 목표 및 학생 중심 취·창업 지도', actions:[{id:'SD1-ST3-PT3-AT1', name:'지역산업·기업 연계 취업 및 일경험 지원'}, {id:'SD1-ST3-PT3-AT2', name:'학생 창업 사업화 지원 체계 구축'}]},
+    ]},
+  ]},
+  {id:'SD2', name:'지산학연구 강화 및 맞춤형 산학협력', subs:[
+    {id:'SD2-ST1', name:'연구지원체계 강화 및 성과확산', tasks:[
+      {id:'SD2-ST1-PT1', name:'산학협력 성과확산', actions:[{id:'SD2-ST1-PT1-AT1', name:'주요 연구사업의 지원체계와 성과확산 체계 구축'}, {id:'SD2-ST1-PT1-AT2', name:'산학협력 성과 창출을 위한 기술수요조사 발굴 및 지원'}]},
+      {id:'SD2-ST1-PT2', name:'연구지원체계 강화', actions:[{id:'SD2-ST1-PT2-AT1', name:'교내연구비 투자 및 지원제도의 효율화'}, {id:'SD2-ST1-PT2-AT2', name:'연구업적관리 및 연구 윤리지원 체계 확립'}, {id:'SD2-ST1-PT2-AT3', name:'특화연구소 지원 확대'}]},
+      {id:'SD2-ST1-PT3', name:'지산학연관 협력체계 구축', actions:[{id:'SD2-ST1-PT3-AT1', name:'지산학연 산학협력 인력 운영 및 교류 활성화'}, {id:'SD2-ST1-PT3-AT2', name:'지산연관의 협력 연구 체계 구축'}]},
+    ]},
+    {id:'SD2-ST2', name:'전략산업 중심 산학협력', tasks:[
+      {id:'SD2-ST2-PT1', name:'전략산업 협업 및 연구·사업화 지원', actions:[{id:'SD2-ST2-PT1-AT1', name:'지역 특화분야 연구클러스터 및 전략산업 협업 활성화'}]},
+      {id:'SD2-ST2-PT2', name:'산학협력 실무인력 양성', actions:[{id:'SD2-ST2-PT2-AT1', name:'지역 수요에 맞는 맞춤형 인력양성'}]},
+    ]},
+    {id:'SD2-ST3', name:'지역산업 공동기술연구', tasks:[
+      {id:'SD2-ST3-PT1', name:'맞춤형 기술개발 및 융합·공동연구 활성화', actions:[{id:'SD2-ST3-PT1-AT1', name:'지역·특성화 분야 기술사업화 지원 및 성과확산'}, {id:'SD2-ST3-PT1-AT2', name:'지역사회 문제해결을 위한 리빙랩 연구 활성화'}]},
+      {id:'SD2-ST3-PT2', name:'맞춤형 기술개발 및 융합·공동연구 활성화', actions:[{id:'SD2-ST3-PT2-AT1', name:'산업·학문분야 융합 및 공동연구 지원체계 구축'}, {id:'SD2-ST3-PT2-AT2', name:'연구성과확산을 위한 융합 및 공동연구지원'}]},
+      {id:'SD2-ST3-PT3', name:'산학협력의 지역적 가치확산', actions:[{id:'SD2-ST3-PT3-AT1', name:'산학협력의 지역 성과의 확산을 위한 지역협력 방안 마련'}, {id:'SD2-ST3-PT3-AT2', name:'지역 특화산업의 연구지원 체계 구축'}, {id:'SD2-ST3-PT3-AT3', name:'산학연 네트워크 활성화 지원'}]},
+    ]},
+  ]},
+  {id:'SD3', name:'지역사회 동반성장', subs:[
+    {id:'SD3-ST1', name:'지역교육 공동체 지원 강화', tasks:[
+      {id:'SD3-ST1-PT1', name:'평생교육체계 지원 강화', actions:[{id:'SD3-ST1-PT1-AT1', name:'평생교육체제 발전계획 및 학사지원체계 강화'}, {id:'SD3-ST1-PT1-AT2', name:'평생교육 학위 및 비학위 프로그램 브랜드 개발'}]},
+      {id:'SD3-ST1-PT2', name:'지역교육공동체 체계 구축', actions:[{id:'SD3-ST1-PT2-AT1', name:'지역 교육기관 협력 및 교육 네트워크 구축'}, {id:'SD3-ST1-PT2-AT2', name:'지역사회 교육지원 프로그램 발굴 및 기획'}]},
+    ]},
+    {id:'SD3-ST2', name:'지역사회 협력강화', tasks:[
+      {id:'SD3-ST2-PT1', name:'지역사회 문제해결을 위한 리빙랩 강화', actions:[{id:'SD3-ST2-PT1-AT1', name:'다양한 분야의 협력 네트워크 구축 및 전문가 풀 구성'}, {id:'SD3-ST2-PT1-AT2', name:'리빙랩 지원을 위한 교육과정 및 교육 프로그램 개발'}, {id:'SD3-ST2-PT1-AT3', name:'지역사회 소통을 위한 협력체계 구축'}]},
+      {id:'SD3-ST2-PT2', name:'지역사회를 위한 봉사활동 강화', actions:[{id:'SD3-ST2-PT2-AT1', name:'봉사활동 프로그램의 체계적인 개발 및 관리'}, {id:'SD3-ST2-PT2-AT2', name:'학생들의 봉사활동 지원을 위한 봉사교과목 체계화'}, {id:'SD3-ST2-PT2-AT3', name:'교직원 봉사활동 장려를 위한 지원 정책 개발'}]},
+      {id:'SD3-ST2-PT3', name:'지역사회연구 및 정책 개발', actions:[{id:'SD3-ST2-PT3-AT1', name:'지역사회 현안 연구지원 및 연구과제 발굴·수행'}, {id:'SD3-ST2-PT3-AT2', name:'연구성과의 지역사회 통합 및 정책 제안'}]},
+    ]},
+  ]},
+  {id:'SD4', name:'지속가능한 대학경영 고도화', subs:[
+    {id:'SD4-ST1', name:'ESG 경영체계 구축', tasks:[
+      {id:'SD4-ST1-PT1', name:'환경친화적인 대학 이미지 강화', actions:[{id:'SD4-ST1-PT1-AT1', name:'친환경에너지 인프라 확대와 그린캠퍼스 조성 및 체제 개선'}, {id:'SD4-ST1-PT1-AT2', name:'자원의 효율적인 활용 및 폐기비용 절감방안 마련'}, {id:'SD4-ST1-PT1-AT3', name:'대학 이미지 개선을 위한 환경경영 실천방안 마련'}]},
+      {id:'SD4-ST1-PT2', name:'사회적 책임경영 체계 구축', actions:[{id:'SD4-ST1-PT2-AT1', name:'지역사회와 동반성장을 위한 상생협의체 마련'}, {id:'SD4-ST1-PT2-AT2', name:'계약·조달 준법관리체계 운영'}]},
+      {id:'SD4-ST1-PT3', name:'투명한 거버넌스(지배구조) 확립', actions:[{id:'SD4-ST1-PT3-AT1', name:'경영 투명성 확보 및 내부구성원과 외부 이해관계자의 신뢰 확보 방안 마련'}, {id:'SD4-ST1-PT3-AT2', name:'ESG 경영위원회 신설 및 운영'}]},
+    ]},
+    {id:'SD4-ST2', name:'효율적이고 탄력적인 행정지원 체계 마련', tasks:[
+      {id:'SD4-ST2-PT1', name:'행정업무 및 조직운영 효율화', actions:[{id:'SD4-ST2-PT1-AT1', name:'업무프로세스 분석·조정 및 행정운영 모니터링'}, {id:'SD4-ST2-PT1-AT2', name:'직무 표준화 및 조직·인력 운영 효율화'}]},
+      {id:'SD4-ST2-PT2', name:'통합행정지원시스템 구축 (전사적 자원관리체계 구축)', actions:[{id:'SD4-ST2-PT2-AT1', name:'전사적 정보통합 및 데이터 기반 행정협업 체계 구축'}, {id:'SD4-ST2-PT2-AT2', name:'본부 행정과 학과 행정의 상시 소통 체계 마련'}]},
+      {id:'SD4-ST2-PT3', name:'행정업무 및 조직운영 효율화', actions:[{id:'SD4-ST2-PT3-AT1', name:'조직의 회복탄력성 강화를 위한 사업연속성계획(BCP) 마련'}]},
+    ]},
+    {id:'SD4-ST3', name:'효과적인 성과관리 및 평가체계 구축', tasks:[
+      {id:'SD4-ST3-PT1', name:'대학발전전략 연계 성과관리체계 구축', actions:[{id:'SD4-ST3-PT1-AT1', name:'대학발전전략 연계 성과지표 및 부서 성과목표 관리'}]},
+      {id:'SD4-ST3-PT2', name:'대학발전전략 연계 성과관리체계 구축', actions:[{id:'SD4-ST3-PT2-AT1', name:'전략적 종합 성과관리체계 운영'}]},
+      {id:'SD4-ST3-PT3', name:'공정하고 합리적인 평가 및 보상체제 구축', actions:[{id:'SD4-ST3-PT3-AT1', name:'평가방법, 절차, 시기, 이의제기 등 공정하고 합리적인 평가 프로세스 마련'}, {id:'SD4-ST3-PT3-AT2', name:'평가 결과에 따른 합리적 보상 및 승진·인사·교육 활용방안 마련'}]},
+    ]},
+    {id:'SD4-ST4', name:'재정건전성 확보', tasks:[
+      {id:'SD4-ST4-PT1', name:'재정운영 및 예산배분의 효율성 및 투명성 제고', actions:[{id:'SD4-ST4-PT1-AT1', name:'참여·공시 기반 예산운영 투명성 강화'}, {id:'SD4-ST4-PT1-AT2', name:'독립적 감사체계 구축 및 내부감사 운영'}]},
+      {id:'SD4-ST4-PT2', name:'수입증대 및 지출감소방안 마련', actions:[{id:'SD4-ST4-PT2-AT1', name:'시설사용료, 평생교육원 수입증대, 발전기금 확충 등 수입구조 다변화 방안 마련'}, {id:'SD4-ST4-PT2-AT2', name:'외국인 유학생 유치 및 정원외 학생 모집확대 및 평생교육 활성화 방안 강화'}, {id:'SD4-ST4-PT2-AT3', name:'재정사업 재검토 및 유사·중복사업 통폐합, 성과기반 사업구조개편'}, {id:'SD4-ST4-PT2-AT4', name:'중앙정부의 지역기반 연구과제 수주를 통한 지역사회와 동반성장'}]},
+      {id:'SD4-ST4-PT3', name:'재정운영 및 예산배분의 효율성 및 투명성 제고', actions:[{id:'SD4-ST4-PT3-AT1', name:'중장기 재정·기금운용 및 성과예산 체계 구축'}]},
+    ]},
+  ]},
+];
+function strategySDList(){ return STRATEGY_TREE; }
+function strategyST(sdId){ const sd=STRATEGY_TREE.find(x=>x.id===sdId); return sd?sd.subs:[]; }
+function strategyPT(sdId,stId){ const st=strategyST(sdId).find(x=>x.id===stId); return st?st.tasks:[]; }
+function strategyAT(sdId,stId,ptId){ const pt=strategyPT(sdId,stId).find(x=>x.id===ptId); return pt?pt.actions:[]; }
+function strategyDefault(){
+  for(const sd of (STRATEGY_TREE||[])){
+    for(const st of (sd.subs||[])){
+      for(const pt of (st.tasks||[])){
+        for(const at of (pt.actions||[])){
+          return {sd:sd.id, st:st.id, pt:pt.id, at:at.id};
+        }
+      }
+    }
+  }
+  return {sd:null, st:null, pt:null, at:null};
+}
+function ensureValidStrategy(stg){
+  if(!stg) return strategyDefault();
+  if(!STRATEGY_TREE.find(x=>x.id===stg.sd)) return strategyDefault();
+  if(!strategyST(stg.sd).find(x=>x.id===stg.st)) stg.st = strategyST(stg.sd)[0]?.id;
+  if(!strategyPT(stg.sd,stg.st).find(x=>x.id===stg.pt)) stg.pt = strategyPT(stg.sd,stg.st)[0]?.id;
+  if(!strategyAT(stg.sd,stg.st,stg.pt).find(x=>x.id===stg.at)) stg.at = strategyAT(stg.sd,stg.st,stg.pt)[0]?.id;
+  if(!stg.sd || !stg.st || !stg.pt || !stg.at) return strategyDefault();
+  return stg;
+}
+
+let INDICATORS = [
+  // 테스트를 위해 모든 데모 지표를 비워둠 — "＋ 지표 추가" 버튼으로 새로 등록하세요.
+];
+let DELETED = [];
+let PDCA_EXTRA = {}; // id -> {forecast, cause, action, deadline}
+let ATTACH = {}; // id -> [{name, date}]
+let NEXT_NUM = {disclosure:1, accredit:1, goal:1, devplan:1};
+
+const BUDGET_DEPTS = [
+  {id:'B1', name:'ANCHOR 사업', icon:'🎯', sub:'지역혁신중심 대학지원체계(ANCHOR)', items:[
+    {name:'인건비', budget:500000, exec:420000},
+    {name:'교육프로그램 운영비', budget:350000, exec:273000},
+    {name:'장비 및 기자재 구축비', budget:250000, exec:155000},
+    {name:'지역혁신 네트워크 운영비', budget:180000, exec:126000},
+    {name:'홍보 및 성과확산비', budget:120000, exec:76000},
+  ]},
+  {id:'B2', name:'대학혁신지원사업', icon:'🎓', sub:'대학혁신지원사업(일반재정지원)', items:[
+    {name:'인건비', budget:300000, exec:246000},
+    {name:'교육과정 개편비', budget:250000, exec:175000},
+    {name:'비교과프로그램 운영비', budget:200000, exec:120000},
+    {name:'시설개선비', budget:150000, exec:97500},
+    {name:'컨설팅 및 평가비', budget:100000, exec:72000},
+  ]},
+  {id:'B3', name:'AI기본교육과정 사업', icon:'🤖', sub:'전공자·비전공자 AI 기초교육', items:[
+    {name:'인건비', budget:150000, exec:126000},
+    {name:'교육콘텐츠 개발비', budget:120000, exec:93600},
+    {name:'실습장비 구축비', budget:90000, exec:54900},
+    {name:'강사초빙 및 특강비', budget:60000, exec:43800},
+    {name:'운영비', budget:30000, exec:20400},
+  ]},
+  {id:'B4', name:'HUSS 사업', icon:'📘', sub:'인문사회 역량강화 사업', items:[
+    {name:'인건비', budget:120000, exec:90000},
+    {name:'교육프로그램 운영비', budget:100000, exec:68000},
+    {name:'교재개발비', budget:70000, exec:44800},
+    {name:'특강 및 세미나비', budget:40000, exec:26800},
+    {name:'운영관리비', budget:20000, exec:13000},
+  ]},
+  {id:'B5', name:'부트캠프 사업', icon:'💻', sub:'디지털 신기술 부트캠프', items:[
+    {name:'인건비', budget:80000, exec:68000},
+    {name:'교육콘텐츠 및 커리큘럼 개발비', budget:70000, exec:59500},
+    {name:'실습장비·인프라비', budget:40000, exec:30800},
+    {name:'강사료 및 멘토링비', budget:20000, exec:16600},
+    {name:'운영비', budget:10000, exec:7900},
+  ]},
+  {id:'B6', name:'대학일자리+사업', icon:'💼', sub:'대학일자리플러스센터 운영', items:[
+    {name:'인건비', budget:100000, exec:79000},
+    {name:'취업역량강화 프로그램비', budget:80000, exec:57600},
+    {name:'기업연계·채용박람회비', budget:60000, exec:39600},
+    {name:'상담 및 컨설팅비', budget:30000, exec:22500},
+    {name:'운영비', budget:10000, exec:7300},
+  ]},
+  {id:'B7', name:'고교기여대학정상화사업', icon:'🏫', sub:'고교교육 기여대학 지원', items:[
+    {name:'인건비', budget:60000, exec:42000},
+    {name:'고교-대학 연계 프로그램비', budget:60000, exec:43200},
+    {name:'교원파견 및 협력비', budget:40000, exec:27200},
+    {name:'교육콘텐츠 개발비', budget:20000, exec:13400},
+    {name:'운영비', budget:10000, exec:6800},
+  ]},
+];
+BUDGET_DEPTS.forEach(d=>{
+  d.totalBudget = d.items.reduce((s,i)=>s+i.budget,0);
+  d.totalExec = d.items.reduce((s,i)=>s+i.exec,0);
+  d.pct = Math.round(d.totalExec/d.totalBudget*1000)/10;
+});
+
+let indFilterCat = 'all';
+let kdFilterCat = 'all';
+let pdcaFilterCat = 'all';
+
+// ============================================================
+// HELPERS
+// ============================================================
+function fmtNum(v){ if(v===null||v===undefined) return null; return Number.isInteger(v)?v.toLocaleString():v.toLocaleString(undefined,{maximumFractionDigits:2}); }
+function fmtWon(v){ return (v/10000).toLocaleString(undefined,{maximumFractionDigits:1})+'억원'; }
+function fmtManwon(v){ return v.toLocaleString()+'만원'; }
+
+function safeEval(expr){
+  if(expr===undefined||expr===null) return {value:null, error:false};
+  const trimmed = String(expr).trim();
+  if(trimmed==='') return {value:null, error:false};
+  if(!/^[0-9+\-*/().\s]+$/.test(trimmed)) return {value:null, error:true};
+  try{
+    const v = Function('"use strict";return ('+trimmed+')')();
+    if(typeof v!=='number' || !isFinite(v)) return {value:null, error:true};
+    return {value: Math.round(v*1000)/1000, error:false};
+  }catch(e){ return {value:null, error:true}; }
+}
+function hasSubs(ind){ return !!(ind.subs && ind.subs.length>0); }
+function subsWeightSum(ind){ return (ind.subs||[]).reduce((s,x)=>s+(parseFloat(x.weight)||0),0); }
+function computeRollupTarget(ind){
+  if(!hasSubs(ind)) return ind.target;
+  return Math.round(ind.subs.reduce((s,x)=>s+((parseFloat(x.target)||0)*(parseFloat(x.weight)||0)),0)*1000)/1000;
+}
+function computeRollupActual(ind){
+  if(!hasSubs(ind)) return ind.actual;
+  const any = ind.subs.some(x=>x.actual!==null && x.actual!==undefined && x.actual!=='');
+  if(!any) return null;
+  return Math.round(ind.subs.reduce((s,x)=>s+((x.actual!==null&&x.actual!==undefined&&x.actual!=='' ? parseFloat(x.actual):0)*(parseFloat(x.weight)||0)),0)*1000)/1000;
+}
+function computeRollupQActual(ind, qi){
+  if(!hasSubs(ind)) return null;
+  const any = ind.subs.some(x=>x.qActual && x.qActual[qi]!==null && x.qActual[qi]!==undefined && x.qActual[qi]!=='');
+  if(!any) return null;
+  return Math.round(ind.subs.reduce((s,x)=>{
+    const raw = x.qActual ? x.qActual[qi] : null;
+    const v = (raw!==null && raw!==undefined && raw!=='') ? parseFloat(raw) : 0;
+    return s + v*(parseFloat(x.weight)||0);
+  },0)*1000)/1000;
+}
+function effTarget(ind){ return hasSubs(ind) ? computeRollupTarget(ind) : ind.target; }
+function effActual(ind){ return hasSubs(ind) ? computeRollupActual(ind) : ind.actual; }
+function subUnit(ind, sb){ return (sb.unit!==undefined && sb.unit!==null && sb.unit!=='') ? sb.unit : ind.unit; }
+function weightStatusHtml(ind){
+  const sum = subsWeightSum(ind);
+  const ok = Math.abs(sum-1) < 0.005;
+  return `<span class="weight-status ${ok?'ok':'warn'}">가중치 합계 ${sum.toFixed(2)} / 1.00 ${ok?'✓':'⚠'}</span>`;
+}
+function isYesNo(ind){ return ind.type==='qual' && ind.qualType==='yesno'; }
+function qualBothHalvesFilled(ind){
+  return !!(ind.half && ind.half[0] && ind.half[1] && ind.half[0].grade!==null && ind.half[0].grade!==undefined && ind.half[1].grade!==null && ind.half[1].grade!==undefined);
+}
+// 실적(4분기 최종값)이 아직 없을 때, 지표관리에서 입력한 예측치(SENSOR)를 잠정 실적으로 대신 사용해
+// 달성비율/상태를 미리 가늠해볼 수 있게 함. 반환값: {val, isForecast}
+function effActualOrForecast(ind){
+  const a = effActual(ind);
+  if(a!==null && a!==undefined && a!=='') return {val:a, isForecast:false};
+  const f = PDCA_EXTRA[ind.id]?.forecast;
+  if(f!==undefined && f!==null && f!==''){
+    const fv = parseFloat(f);
+    if(!isNaN(fv)) return {val:fv, isForecast:true};
+  }
+  return {val:null, isForecast:false};
+}
+function getStatus(ind){
+  if(isYesNo(ind)){
+    if(ind.actual==='Y') return 'green';
+    if(ind.actual==='N') return 'red';
+    return 'gray';
+  }
+  if(ind.type==='qual') return qualBothHalvesFilled(ind) ? 'green' : 'gray';
+  const t = effTarget(ind);
+  const {val:a} = effActualOrForecast(ind);
+  if(a===null||a===undefined||t===null||t===undefined) return 'gray';
+  const ratio = ind.direction==='higher' ? a/t : t/a;
+  if(ratio>=1) return 'green';
+  if(ratio>=0.85) return 'yellow';
+  return 'red';
+}
+function getRatioPct(ind){
+  if(isYesNo(ind)){
+    if(ind.actual==='Y') return 100;
+    if(ind.actual==='N') return 0;
+    return null;
+  }
+  if(ind.type==='qual') return null;
+  const t = effTarget(ind);
+  const {val:a} = effActualOrForecast(ind);
+  if(a===null||a===undefined||!t) return null;
+  const ratio = ind.direction==='higher' ? a/t : t/a;
+  return Math.min(100, Math.max(0, Math.round(ratio*1000)/10));
+}
+function isRatioForecastBased(ind){
+  if(ind.type==='qual'||isYesNo(ind)) return false;
+  return effActualOrForecast(ind).isForecast;
+}
+function statusLabel(s){ return {green:'달성',yellow:'주의',red:'경고',gray:'미입력'}[s]; }
+function alarmText(ind, s){
+  if(isYesNo(ind)){
+    if(s==='gray') return '이행 여부가 아직 입력되지 않았습니다.';
+    if(s==='green') return '정상적으로 이행(달성, Y) 되었습니다.';
+    return '미이행(N) — 조치가 필요합니다.';
+  }
+  if(s==='gray') return '실적 데이터가 아직 입력되지 않았습니다.';
+  if(s==='green') return '목표를 정상적으로 달성하고 있습니다.';
+  const t = effTarget(ind);
+  const {val:a} = effActualOrForecast(ind);
+  const gap = ind.direction==='higher' ? (t-a) : (a-t);
+  const gapTxt = Math.round(Math.abs(gap)*100)/100 + ind.unit;
+  if(s==='yellow') return `목표 대비 ${gapTxt} 부족 — 모니터링이 필요합니다.`;
+  return `목표 대비 ${gapTxt} 미달 — 성과관리위원회 상정 대상입니다.`;
+}
+function statusPill(s){
+  return `<span class="status-pill s-${s}"><span class="dot"></span>${statusLabel(s)}</span>`;
+}
+function catName(key){ const c=CATEGORIES.find(c=>c.key===key); return c?c.name:key; }
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer=setTimeout(()=>t.classList.remove('show'),2200);
+}
+function displayVal(ind, v){
+  if(v===null||v===undefined||v==='') return '—';
+  if(isYesNo(ind)) return v==='Y' ? '달성(Y)' : (v==='N' ? '미달성(N)' : '—');
+  return fmtNum(v)+ind.unit;
+}
+function qsColorVar(qs){ return {green:'var(--good)', yellow:'var(--warn)', red:'var(--bad)', gray:'var(--gray-border)'}[qs] || 'var(--gray-border)'; }
+
+// ============================================================
+// DATA MIGRATION (분기 필드 / 정성지표 방식 / 확정·잠금 기본값 부여)
+// ============================================================
+function emptyHalf(){ return {targetGrade:null,status:'미시행',grade:null,progress:'',outcome:'',improvement:'',nextPlan:''}; }
+function migrateData(){
+  INDICATORS.forEach(ind=>{
+    if(ind.locked===undefined) ind.locked=false;
+    if(ind.inputLocked===undefined) ind.inputLocked=false;
+    if(!ind.type) ind.type = 'quant';
+    if(ind.type==='qual'){
+      if(!ind.half) ind.half = [emptyHalf(), emptyHalf()];
+      if(!ind.half[0]) ind.half[0] = emptyHalf();
+      if(!ind.half[1]) ind.half[1] = emptyHalf();
+      ind.strategy = ensureValidStrategy(ind.strategy);
+      return;
+    }
+    if(hasSubs(ind)){
+      ind.subs.forEach(sb=>{
+        if(!sb.qActual) sb.qActual=[null,null,null, (sb.actual!==undefined&&sb.actual!==null&&sb.actual!=='')?sb.actual:null];
+        if(!sb.evidence) sb.evidence=[];
+      });
+    } else {
+      if(!ind.qTarget) ind.qTarget=[null,null,null, (ind.target!==undefined&&ind.target!==null)?ind.target:null];
+      if(!ind.qActual) ind.qActual=[null,null,null, (ind.actual!==undefined&&ind.actual!==null&&ind.actual!=='')?ind.actual:null];
+    }
+  });
+}
+
+// ============================================================
+// CLOUD SYNC (참가자별 테스트 데이터 저장)
+//  - Claude 아티팩트 + 로그인 뷰어: db capability로 본인 전용 문서(trial_data/<uid>)에 자동 저장/복원
+//  - 그 외(깃허브 페이지 등 일반 호스팅, 또는 미로그인 뷰어): 이 브라우저의 localStorage로 대체 저장
+// ============================================================
+const CLOUD_COLLECTION = 'trial_data';
+const LOCAL_STORAGE_KEY = 'jjPerfDashboard_trialData_v1';
+let _cloudDb = null, _cloudUid = null, _localFallback = false;
+
+function cloudBundle(){
+  return {
+    STRATEGY_TREE, CATEGORIES, INDICATORS, DELETED, PDCA_EXTRA, ATTACH, NEXT_NUM, NEXT_CAT_NUM,
+    savedAt: new Date().toISOString()
+  };
+}
+
+function applyCloudBundle(d){
+  if(!d || typeof d!=='object') return;
+  if(Array.isArray(d.STRATEGY_TREE)){ STRATEGY_TREE.length=0; STRATEGY_TREE.push(...d.STRATEGY_TREE); }
+  if(Array.isArray(d.CATEGORIES)){ CATEGORIES.length=0; CATEGORIES.push(...d.CATEGORIES); }
+  if(Array.isArray(d.INDICATORS)){ INDICATORS=d.INDICATORS; }
+  if(Array.isArray(d.DELETED)){ DELETED=d.DELETED; }
+  if(d.PDCA_EXTRA && typeof d.PDCA_EXTRA==='object'){ PDCA_EXTRA=d.PDCA_EXTRA; }
+  if(d.ATTACH && typeof d.ATTACH==='object'){ ATTACH=d.ATTACH; }
+  if(d.NEXT_NUM && typeof d.NEXT_NUM==='object'){ NEXT_NUM=d.NEXT_NUM; }
+  if(typeof d.NEXT_CAT_NUM==='number'){ NEXT_CAT_NUM=d.NEXT_CAT_NUM; }
+  migrateData();
+  renderAllPages();
+}
+
+function renderAllPages(){
+  renderDashboard();
+  renderIndFilterTabs();
+  renderIndTable();
+  initPdcaSelectors();
+  renderPdcaFilterTabs();
+  renderPdcaTable();
+  renderPdcaManagePanel();
+  renderCatGrid();
+  renderKdFilterTabs();
+  renderKdTable();
+  renderDelTable();
+  renderReportFilterTabs();
+  renderReportTable();
+}
+
+function setCloudBadge(text, ok){
+  const el = document.getElementById('cloud-sync-badge');
+  if(!el) return;
+  el.textContent = text;
+  el.className = 'cloud-sync-badge ' + (ok?'ok':'warn');
+  el.style.display = 'inline-block';
+}
+
+async function initCloudSync(){
+  try{
+    if(window.claude && typeof window.claude.use==='function'){
+      const db = await window.claude.use('db');
+      const user = await window.claude.use('user');
+      if(db && user){
+        const uid = await user.id();
+        if(uid){
+          _cloudDb = db; _cloudUid = uid;
+          const ref = db.collection(CLOUD_COLLECTION).doc(uid);
+          const snap = await ref.get();
+          if(snap && snap.exists){ applyCloudBundle(snap.data()); }
+          setCloudBadge('☁️ 내 테스트 데이터 자동 저장 중', true);
+          return;
+        }
+      }
+    }
+  }catch(e){ /* fall through to browser-local save below */ }
+  initLocalFallback();
+}
+
+function initLocalFallback(){
+  try{
+    const raw = window.localStorage.getItem(LOCAL_STORAGE_KEY);
+    if(raw){ applyCloudBundle(JSON.parse(raw)); }
+    _localFallback = true;
+    setCloudBadge('💾 이 브라우저에 저장 중', true);
+  }catch(e){
+    setCloudBadge('⚠️ 저장 기능 사용 불가 — 새로고침 시 입력 내용 사라짐', false);
+  }
+}
+
+async function saveToCloud(){
+  if(_cloudDb && _cloudUid){
+    try{
+      await _cloudDb.collection(CLOUD_COLLECTION).doc(_cloudUid).set(cloudBundle());
+      return {ok:true};
+    }catch(e){
+      setCloudBadge('⚠️ 동기화 실패 — 이 화면에서만 임시 유지', false);
+      return {ok:false, err:e};
+    }
+  }
+  if(_localFallback){
+    try{
+      window.localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(cloudBundle()));
+      return {ok:true};
+    }catch(e){
+      return {ok:false, err:e};
+    }
+  }
+  return {ok:false};
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function renderDashboardStats(){
+  const totalBudget = BUDGET_DEPTS.reduce((s,d)=>s+d.totalBudget,0);
+  const totalExec = BUDGET_DEPTS.reduce((s,d)=>s+d.totalExec,0);
+  const overallPct = Math.round(totalExec/totalBudget*1000)/10;
+  let g=0,y=0,r=0,gr=0;
+  INDICATORS.forEach(i=>{ const s=getStatus(i); if(s==='green')g++; else if(s==='yellow')y++; else if(s==='red')r++; else gr++; });
+  document.getElementById('dash-stats').innerHTML = `
+    <div class="stat-tile t-blue">
+      <div class="stat-icon">💰</div>
+      <div class="stat-label">전체 예산 집행률</div>
+      <div class="stat-value">${overallPct}%</div>
+      <div class="stat-sub">${fmtWon(totalExec)} / ${fmtWon(totalBudget)}</div>
+    </div>
+    <div class="stat-tile t-green">
+      <div class="stat-icon">✅</div>
+      <div class="stat-label">달성 지표 (Green)</div>
+      <div class="stat-value">${g}건</div>
+      <div class="stat-sub">전체 ${INDICATORS.length}개 지표 중</div>
+    </div>
+    <div class="stat-tile t-yellow">
+      <div class="stat-icon">⚠️</div>
+      <div class="stat-label">주의 지표 (Yellow)</div>
+      <div class="stat-value">${y}건</div>
+      <div class="stat-sub">모니터링 필요</div>
+    </div>
+    <div class="stat-tile t-red">
+      <div class="stat-icon">🚨</div>
+      <div class="stat-label">경고 지표 (Red)</div>
+      <div class="stat-value">${r}건</div>
+      <div class="stat-sub">성과관리위원회 상정 대상</div>
+    </div>`;
+}
+
+function renderBudgetGrid(){
+  document.getElementById('budget-dept-count').textContent = BUDGET_DEPTS.length+'개 사업단';
+  document.getElementById('budget-grid').innerHTML = BUDGET_DEPTS.map(d=>{
+    const maxItem = Math.max(...d.items.map(i=>i.budget));
+    return `
+    <div class="budget-card">
+      <div class="budget-card-top">
+        <div class="budget-card-head">
+          <div class="dept-icon">${d.icon||'🏢'}</div>
+          <div style="flex:1;min-width:0">
+            <div class="budget-name">${d.name}</div>
+            <div class="budget-name-sub">${d.sub}</div>
+          </div>
+          <button class="arrow-btn" data-toggle="${d.id}" title="세부 집행내역">▾</button>
+        </div>
+        <div class="budget-amounts">
+          <span class="budget-executed">${fmtWon(d.totalExec)}</span>
+          <span class="budget-total">/ 총 ${fmtWon(d.totalBudget)}</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:${d.pct}%"></div></div>
+        <div class="budget-pct-row"><span>총 집행률</span><b>${d.pct}%</b></div>
+      </div>
+      <div class="budget-detail" id="detail-${d.id}">
+        <div class="budget-detail-inner">
+          ${d.items.map(it=>{
+            const p = Math.round(it.exec/it.budget*1000)/10;
+            const w = Math.round(it.budget/maxItem*100);
+            return `<div class="detail-row">
+              <div class="detail-row-head"><span class="dname">${it.name}</span><span class="damt">${fmtWon(it.exec)} / ${fmtWon(it.budget)}</span></div>
+              <div class="detail-bar-track" style="width:${w}%"><div class="detail-bar-fill" style="width:${p}%"></div></div>
+              <div class="detail-pct">집행률 ${p}%</div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  document.querySelectorAll('[data-toggle]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const id=btn.getAttribute('data-toggle');
+      document.getElementById('detail-'+id).classList.toggle('open');
+      btn.classList.toggle('open');
+    });
+  });
+}
+
+function catSummaryStats(catKey){
+  const list = INDICATORS.filter(i=>i.cat===catKey);
+  let g=0,y=0,r=0,gr=0, sumPct=0, pctCount=0;
+  list.forEach(i=>{
+    const s=getStatus(i);
+    if(s==='green')g++; else if(s==='yellow')y++; else if(s==='red')r++; else gr++;
+    const p=getRatioPct(i);
+    if(p!==null){ sumPct+=p; pctCount++; }
+  });
+  const avgPct = pctCount? Math.round(sumPct/pctCount) : null;
+  return {list, g,y,r,gr, avgPct};
+}
+
+function renderDashboardCategories(){
+  document.getElementById('cat-summary-count').textContent = CATEGORIES.length+'개 영역';
+  document.getElementById('dashboard-categories').innerHTML = CATEGORIES.map(cat=>{
+    const st = catSummaryStats(cat.key);
+    const total = st.list.length;
+    const segW = n => total? Math.round(n/total*100) : 0;
+    return `<div class="cat-summary-tile" data-cat="${cat.key}">
+      <div class="cst-head">
+        <div class="cst-name">${cat.name}</div>
+        <div class="cst-count">${total}개 지표</div>
+      </div>
+      <div class="cst-rate">${st.avgPct===null?'—':st.avgPct+'%'}<span class="cst-rate-label">평균 달성률</span></div>
+      <div class="cst-dots">
+        <span class="cst-dot green"><span class="d"></span>달성 ${st.g}</span>
+        <span class="cst-dot yellow"><span class="d"></span>주의 ${st.y}</span>
+        <span class="cst-dot red"><span class="d"></span>경고 ${st.r}</span>
+        <span class="cst-dot gray"><span class="d"></span>미입력 ${st.gr}</span>
+      </div>
+      <div class="cst-bar-track">
+        <div class="cst-bar-seg" style="width:${segW(st.g)}%;background:var(--good)"></div>
+        <div class="cst-bar-seg" style="width:${segW(st.y)}%;background:var(--warn)"></div>
+        <div class="cst-bar-seg" style="width:${segW(st.r)}%;background:var(--bad)"></div>
+        <div class="cst-bar-seg" style="width:${segW(st.gr)}%;background:var(--gray-border)"></div>
+      </div>
+    </div>`;
+  }).join('');
+  document.querySelectorAll('.cat-summary-tile').forEach(t=>{
+    t.addEventListener('click', ()=>{
+      indFilterCat = t.getAttribute('data-cat');
+      showPage('indicators');
+      renderIndFilterTabs(); renderIndTable();
+    });
+  });
+}
+
+function renderDashboard(){
+  renderDashboardStats();
+  renderBudgetGrid();
+  renderDashboardCategories();
+}
+
+// ============================================================
+// INDICATORS PAGE (지표 관리)
+// ============================================================
+function renderIndFilterTabs(){
+  const tabs = [{key:'all',name:'전체'}].concat(CATEGORIES);
+  document.getElementById('ind-filter-tabs').innerHTML = tabs.map(t=>{
+    const cnt = t.key==='all'?INDICATORS.length:INDICATORS.filter(i=>i.cat===t.key).length;
+    return `<button class="pill-tab ${indFilterCat===t.key?'active':''}" data-cat="${t.key}">${t.name} (${cnt})</button>`;
+  }).join('');
+  document.querySelectorAll('#ind-filter-tabs .pill-tab').forEach(b=>{
+    b.addEventListener('click',()=>{ indFilterCat=b.getAttribute('data-cat'); renderIndFilterTabs(); renderIndTable(); });
+  });
+}
+
+let indExpandedSet = new Set();     // 하위지표 실적입력 패널 토글
+
+const GRADE_LEVELS = [{v:5,label:'매우우수'},{v:4,label:'우수'},{v:3,label:'양호'},{v:2,label:'미흡'},{v:1,label:'매우미흡'}];
+const PROGRESS_STATUSES = ['완료','진행중','미시행'];
+function gradeLabelOf(v){ const g=GRADE_LEVELS.find(x=>x.v===v); return g?g.label:'—'; }
+function gradeRadioGroupHtml(groupName, current, dataAttrs, disabled){
+  return `<div class="grade-radio-group">${GRADE_LEVELS.map(g=>`
+    <label class="grade-radio-opt ${current===g.v?'sel':''}">
+      <input type="radio" name="${groupName}" value="${g.v}" ${dataAttrs} ${current===g.v?'checked':''} ${disabled?'disabled':''}>
+      <span>${g.label}(${g.v})</span>
+    </label>`).join('')}</div>`;
+}
+function statusRadioGroupHtml(groupName, current, dataAttrs, disabled){
+  return `<div class="status-radio-group">${PROGRESS_STATUSES.map(st=>`
+    <label class="status-radio-opt ${current===st?'sel':''}">
+      <input type="radio" name="${groupName}" value="${st}" ${dataAttrs} ${current===st?'checked':''} ${disabled?'disabled':''}>
+      <span>${st}</span>
+    </label>`).join('')}</div>`;
+}
+function gradeHandleHtml(value, dataAttrs, disabled){
+  const v = (value===null||value===undefined) ? 3 : value;
+  return `<div class="handle-drop-wrap grade-drop">
+    <select class="handle-select" ${dataAttrs} ${disabled?'disabled':''}>
+      ${GRADE_LEVELS.map(g=>`<option value="${g.v}" ${g.v===v?'selected':''}>${g.label}(${g.v})</option>`).join('')}
+    </select>
+  </div>`;
+}
+function optionHandleHtml(options, currentId, dataAttrs, disabled){
+  return `<div class="handle-drop-wrap plain-drop">
+    <select class="handle-select" ${dataAttrs} ${(disabled||!options.length)?'disabled':''}>
+      ${options.map(o=>`<option value="${o.id}" ${o.id===currentId?'selected':''}>${o.name}</option>`).join('')}
+    </select>
+  </div>`;
+}
+function quarterBarHtml(ind, tv, av){
+  let pct=null, qs='gray';
+  if(av!==null && av!==undefined && tv){
+    const ratio = ind.direction==='higher' ? av/tv : tv/av;
+    pct = Math.min(100, Math.max(0, Math.round(ratio*1000)/10));
+    qs = ratio>=1?'green':(ratio>=0.85?'yellow':'red');
+  }
+  return `<div class="kpi-progress-track mini"><div class="kpi-progress-fill s-${qs}" style="width:${pct||0}%"></div></div><span class="qtr-bar-mini-val">${pct===null?'—':pct+'%'}</span>`;
+}
+function qCellHtml(ind, qi, isLast){
+  const cls = 'cell-input qtr'+(isLast?' final-q':'');
+  const v = ind.qActual[qi];
+  const tv = ind.qTarget ? ind.qTarget[qi] : null;
+  const targetLabel = `<div class="qtr-target-label">목표 ${tv===null||tv===undefined?'—':fmtNum(tv)}</div>`;
+  const inputHtml = `<input class="${cls}" type="number" step="0.1" value="${v===null||v===undefined?'':v}" data-id="${ind.id}" data-qf="actual" data-qi="${qi}" ${ind.inputLocked?'disabled':''}>`;
+  return `${targetLabel}${inputHtml}${quarterBarHtml(ind, tv, v)}`;
+}
+
+function subPanelHtml(ind){
+  return `<tr class="sub-row"><td colspan="15" style="padding:0">
+    <div class="sub-panel">
+      <div class="sub-panel-head"><span>하위지표 실적 입력<span class="sub-hint">목표값은 지표체계 및 KPI 관리의 계산식에서 자동으로 불러오며, 분기별 달성값을 직접 입력합니다 · 4분기 입력 시 최종 달성값으로 자동 반영</span></span>${weightStatusHtml(ind)}</div>
+      <table class="sub-table">
+        <thead><tr><th>하위지표명</th><th style="width:50px">단위</th><th style="width:60px">가중치</th><th style="width:70px">목표값</th>
+          <th style="width:56px">1분기</th><th style="width:56px">2분기</th><th style="width:56px">3분기</th><th style="width:66px">4분기(최종)</th>
+          <th style="width:110px">근거자료</th></tr></thead>
+        <tbody>
+          ${ind.subs.map(sb=>{
+            const su = subUnit(ind,sb);
+            const evid = sb.evidence||[];
+            return `<tr>
+              <td>${sb.name}</td>
+              <td style="color:var(--text-3)">${su}</td>
+              <td>${((parseFloat(sb.weight)||0)*100).toFixed(0)}%</td>
+              <td>${sb.target===null||sb.target===undefined?'—':fmtNum(sb.target)+su}</td>
+              ${[0,1,2,3].map(qi=>`<td><input class="cell-input qtr${qi===3?' final-q':''}" style="width:56px" type="number" step="0.1" value="${sb.qActual&&sb.qActual[qi]!==null&&sb.qActual[qi]!==undefined?sb.qActual[qi]:''}" data-id="${ind.id}" data-subid="${sb.id}" data-sqi="${qi}" ${ind.inputLocked?'disabled':''}></td>`).join('')}
+              <td>
+                <button class="evidence-btn" data-id="${ind.id}" data-subid="${sb.id}">📎 근거자료 업로드</button>
+                <div class="evidence-list">${evid.length? evid.map(e=>attachLabel(e)).join(', ') : '등록된 자료 없음'}</div>
+              </td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  </td></tr>`;
+}
+
+function statusClassOf(st){ return st==='완료'?'done':(st==='진행중'?'progress':'none'); }
+let indHalfExpandedSet = new Set();
+function halfSummaryTdHtml(ind){
+  return [0,1].map(hi=>{
+    const h = ind.half[hi];
+    const label = hi===0?'상반기':'하반기(최종)';
+    const g = h.grade, t = h.targetGrade;
+    let qs='gray';
+    if(g!==null&&g!==undefined&&t){ const ratio = ind.direction==='higher'?g/t:t/g; qs = ratio>=1?'green':(ratio>=0.85?'yellow':'red'); }
+    const key = `${ind.id}-${hi}`;
+    const open = indHalfExpandedSet.has(key);
+    return `<td colspan="2" class="half-summary-cell">
+      <div class="qtr-target-label">${label} 목표 ${t===null||t===undefined?'—':gradeLabelOf(t)+'('+t+')'}</div>
+      <div class="half-status-pill st-${statusClassOf(h.status)}">${h.status||'미시행'}</div>
+      <div class="half-grade-badge s-${qs}">완성도 ${g===null||g===undefined?'—':gradeLabelOf(g)+'('+g+')'}</div>
+      <button class="btn btn-sm ${open?'btn-primary':'btn-outline'} half-input-toggle" style="margin-top:6px;width:100%" data-id="${ind.id}" data-hi="${hi}">${open?'▾ ':'▸ '}${hi===0?'상반기':'하반기'} 실적입력</button>
+    </td>`;
+  }).join('');
+}
+function halfFormHtml(ind, hi){
+  const h = ind.half[hi];
+  const label = hi===0?'상반기 실적입력':'하반기 실적입력 (최종)';
+  return `<div class="half-form">
+    <div class="half-form-head">${label}</div>
+    <div class="field-row"><label>진척도</label>${statusRadioGroupHtml(`indstatus-${ind.id}-${hi}`, h.status, `data-id="${ind.id}" data-hi="${hi}" data-kind="status"`, ind.inputLocked)}</div>
+    <div class="field-row"><label>완성도</label>${gradeRadioGroupHtml(`indgrade-${ind.id}-${hi}`, h.grade, `data-id="${ind.id}" data-hi="${hi}" data-kind="actual"`, ind.inputLocked)}</div>
+    <div class="field-row full"><label>추진경과<span class="sub-hint">단계별 실행과정 기술</span></label><textarea class="textarea" data-id="${ind.id}" data-hi="${hi}" data-kind="progress" placeholder="단계별 실행과정을 입력하세요" ${ind.inputLocked?'disabled':''}>${h.progress||''}</textarea></div>
+    <div class="field-row full"><label>추진성과<span class="sub-hint">이행 사항을 간략히 기술</span></label><textarea class="textarea" data-id="${ind.id}" data-hi="${hi}" data-kind="outcome" placeholder="이행 사항을 간략히 입력하세요" ${ind.inputLocked?'disabled':''}>${h.outcome||''}</textarea></div>
+    <div class="block-note" style="margin-top:4px">💡 보완점·향후추진계획은 <b>PDCA 환류</b> 페이지에서 입력합니다.</div>
+  </div>`;
+}
+function qualPanelHtml(ind){
+  const openHis = [0,1].filter(hi=>indHalfExpandedSet.has(`${ind.id}-${hi}`));
+  if(!openHis.length) return '';
+  return `<tr class="qual-row"><td colspan="15" style="padding:0">
+    <div class="qual-panel half-panel">
+      ${openHis.map(hi=>halfFormHtml(ind,hi)).join('')}
+    </div>
+  </td></tr>`;
+}
+
+function renderIndTable(){
+  let list = indFilterCat==='all' ? INDICATORS.slice() : INDICATORS.filter(i=>i.cat===indFilterCat);
+  const field = document.getElementById('ind-search-field').value;
+  const q = document.getElementById('ind-search-input').value.trim().toLowerCase();
+  if(q){ list = list.filter(i => (field==='name'?i.name:i.dept).toLowerCase().includes(q)); }
+  document.getElementById('ind-tbody').innerHTML = list.map(ind=>{
+    const s = getStatus(ind); const pct = getRatioPct(ind);
+    const sub = hasSubs(ind);
+    const isOpen = indExpandedSet.has(ind.id);
+    const t = effTarget(ind);
+    const forecast = PDCA_EXTRA[ind.id]?.forecast ?? '';
+    const nameCell = `${ind.name}${ind.locked?'<span class="lock-badge">🔒 확정</span>':''}${ind.inputLocked?'<span class="lock-badge input-lock">🔒 입력잠금</span>':''}
+      ${sub?`<button class="sub-toggle" data-id="${ind.id}">${isOpen?'▾':'▸'} 하위지표 ${ind.subs.length}개 실적입력</button>`:''}`;
+    const targetCell = `<span class="computed-val" title="${sub?'하위지표 가중합산 자동계산':'지표체계에서 설정'}">${t===null||t===undefined?'—':fmtNum(t)+ind.unit}</span>`;
+    const prevCell = `<span class="computed-val" title="전년도 실적(지표체계에서 설정)">${ind.prev===null||ind.prev===undefined||ind.prev===''?'—':fmtNum(ind.prev)+ind.unit}</span>`;
+    const forecastBased = isRatioForecastBased(ind);
+    let qtrCells = '';
+    if(ind.type==='qual'){
+      qtrCells = halfSummaryTdHtml(ind);
+    } else if(sub){
+      for(let qi=0; qi<4; qi++){
+        const rv = computeRollupQActual(ind, qi);
+        qtrCells += `<td><div class="qtr-target-label">목표 ${t===null||t===undefined?'—':fmtNum(t)}</div><span class="computed-val" style="padding:4px 6px">${rv===null?'—':fmtNum(rv)}</span>${quarterBarHtml(ind, t, rv)}</td>`;
+      }
+    } else {
+      for(let qi=0; qi<4; qi++){
+        qtrCells += `<td>${qCellHtml(ind, qi, qi===3)}</td>`;
+      }
+    }
+    const forecastCell = ind.type==='qual'
+      ? `<span style="font-size:11px;color:var(--text-3)">해당없음</span>`
+      : `<input class="cell-input wide" type="text" placeholder="예측치 입력" value="${forecast}" data-id="${ind.id}" data-ff="forecast" ${ind.inputLocked?'disabled':''}>`;
+    let row = `<tr class="${ind.type==='qual'?'qual-row':''}">
+      <td><span class="cat-tag">${catName(ind.cat)}</span><br><span class="type-tag ${ind.type==='qual'?'type-qual':'type-quant'}" style="margin-top:3px;display:inline-block">${ind.type==='qual'?'정성':'정량'}</span></td>
+      <td class="cell-strong">${nameCell}</td>
+      <td style="font-size:11.5px;color:var(--text-3)">${ind.unit}</td>
+      <td>${prevCell}</td>
+      <td>${targetCell}</td>
+      ${qtrCells}
+      <td>${forecastCell}</td>
+      <td>
+        <div class="kpi-progress-track" style="margin-bottom:4px"><div class="kpi-progress-fill s-${s}" style="width:${pct||0}%"></div></div>
+        <span style="font-size:11px;color:var(--text-3)">${pct===null?'—':pct+'%'}${forecastBased?'<br><span style="color:var(--primary-600);font-weight:700">(예측치 기준)</span>':''}</span>
+      </td>
+      <td>${statusPill(s)}</td>
+      <td style="font-size:11px;color:var(--text-3)">${s==='green'||s==='gray' ? (s==='gray'?'미입력':'-') : alarmText(ind,s)}</td>
+      <td style="font-size:11.5px">${ind.dept}</td>
+      <td style="text-align:center"><button class="btn btn-sm btn-lock ind-lock" data-id="${ind.id}">${ind.inputLocked?'🔓 잠금해제':'🔒 지표잠금'}</button></td>
+    </tr>`;
+    if(ind.type==='qual'){
+      row += qualPanelHtml(ind);
+    }
+    if(sub && isOpen) row += subPanelHtml(ind);
+    return row;
+  }).join('') || `<tr><td colspan="15" class="empty-row">조건에 맞는 지표가 없습니다</td></tr>`;
+
+  document.querySelectorAll('#ind-tbody input[data-qf]').forEach(inp=>{
+    inp.addEventListener('change',()=>{
+      const id=inp.getAttribute('data-id'), qi=parseInt(inp.getAttribute('data-qi'));
+      const ind = INDICATORS.find(i=>i.id===id);
+      if(ind.inputLocked){ renderIndTable(); return; }
+      const v = inp.value===''?null:parseFloat(inp.value);
+      ind.qActual[qi]=v;
+      if(qi===3) ind.actual=v;
+      renderIndTable(); renderDashboard(); renderPdcaTable(); renderPdcaManagePanel(); renderKdTable();
+    });
+  });
+  document.querySelectorAll('#ind-tbody .half-input-toggle').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const id=btn.getAttribute('data-id'), hi=btn.getAttribute('data-hi');
+      const key = `${id}-${hi}`;
+      if(indHalfExpandedSet.has(key)) indHalfExpandedSet.delete(key);
+      else indHalfExpandedSet.add(key);
+      renderIndTable();
+    });
+  });
+  document.querySelectorAll('#ind-tbody .half-form input[type="radio"][data-kind="status"]').forEach(r=>{
+    r.addEventListener('change',()=>{
+      const id=r.getAttribute('data-id'), hi=parseInt(r.getAttribute('data-hi'));
+      const ind = INDICATORS.find(i=>i.id===id);
+      if(ind.inputLocked){ renderIndTable(); return; }
+      ind.half[hi].status = r.value;
+      renderIndTable(); renderPdcaTable(); renderPdcaManagePanel();
+    });
+  });
+  document.querySelectorAll('#ind-tbody .half-form input[type="radio"][data-kind="actual"]').forEach(r=>{
+    r.addEventListener('change',()=>{
+      const id=r.getAttribute('data-id'), hi=parseInt(r.getAttribute('data-hi'));
+      const ind = INDICATORS.find(i=>i.id===id);
+      if(ind.inputLocked){ renderIndTable(); return; }
+      ind.half[hi].grade = parseInt(r.value);
+      if(hi===1) ind.actual = ind.half[1].grade;
+      renderIndTable(); renderDashboard(); renderPdcaTable(); renderPdcaManagePanel(); renderKdTable();
+    });
+  });
+  document.querySelectorAll('#ind-tbody .half-form textarea[data-kind]').forEach(ta=>{
+    ta.addEventListener('change',()=>{
+      const id=ta.getAttribute('data-id'), hi=parseInt(ta.getAttribute('data-hi')), kind=ta.getAttribute('data-kind');
+      const ind = INDICATORS.find(i=>i.id===id);
+      ind.half[hi][kind] = ta.value;
+    });
+  });
+  document.querySelectorAll('#ind-tbody input[data-ff]').forEach(inp=>{
+    inp.addEventListener('change',()=>{
+      const id = inp.getAttribute('data-id');
+      const indFc = INDICATORS.find(i=>i.id===id);
+      if(indFc && indFc.inputLocked){ renderIndTable(); return; }
+      if(!PDCA_EXTRA[id]) PDCA_EXTRA[id] = {};
+      PDCA_EXTRA[id].forecast = inp.value;
+      renderPdcaTable(); renderPdcaManagePanel(); renderDashboard(); renderIndTable();
+    });
+  });
+  document.querySelectorAll('#ind-tbody input[data-sqi]').forEach(inp=>{
+    inp.addEventListener('change',()=>{
+      const id=inp.getAttribute('data-id'), subId=inp.getAttribute('data-subid'), qi=parseInt(inp.getAttribute('data-sqi'));
+      const ind = INDICATORS.find(i=>i.id===id);
+      if(ind.inputLocked){ renderIndTable(); return; }
+      const sb = ind.subs.find(x=>x.id===subId);
+      const v = inp.value===''?null:parseFloat(inp.value);
+      if(!sb.qActual) sb.qActual=[null,null,null,null];
+      sb.qActual[qi]=v;
+      if(qi===3) sb.actual=v;
+      renderIndTable(); renderDashboard(); renderPdcaTable(); renderPdcaManagePanel(); renderKdTable();
+    });
+  });
+  document.querySelectorAll('#ind-tbody .evidence-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      openGenericModal({type:'evidence', id:btn.getAttribute('data-id'), subId:btn.getAttribute('data-subid')});
+    });
+  });
+  document.querySelectorAll('#ind-tbody .sub-toggle').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const id=btn.getAttribute('data-id');
+      if(indExpandedSet.has(id)) indExpandedSet.delete(id); else indExpandedSet.add(id);
+      renderIndTable();
+    });
+  });
+  document.querySelectorAll('#ind-tbody .ind-lock').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const id=btn.getAttribute('data-id');
+      const ind = INDICATORS.find(i=>i.id===id);
+      ind.inputLocked = !ind.inputLocked;
+      renderIndTable();
+      showToast(ind.inputLocked ? `"${ind.name}" 지표의 실적 입력이 잠금되었습니다.` : `"${ind.name}" 지표의 실적 입력 잠금이 해제되었습니다.`);
+    });
+  });
+}
+
+// ============================================================
+// PDCA 환류 PAGE
+// ============================================================
+function initPdcaSelectors(){
+  const yearSel = document.getElementById('pdca-year');
+  const curYear = 2026;
+  let yOpts='';
+  for(let y=curYear+1;y>=curYear-3;y--) yOpts += `<option value="${y}" ${y===curYear?'selected':''}>${y}년</option>`;
+  yearSel.innerHTML = yOpts;
+  const monthSel = document.getElementById('pdca-month');
+  let mOpts='';
+  const curMonth = 9;
+  for(let m=1;m<=12;m++) mOpts += `<option value="${m}" ${m===curMonth?'selected':''}>${m}월</option>`;
+  monthSel.innerHTML = mOpts;
+  updatePdcaNote();
+}
+function updatePdcaNote(){
+  const y = document.getElementById('pdca-year').value;
+  const m = document.getElementById('pdca-month').value;
+  document.getElementById('pdca-period-note').textContent = `조회 시점: ${y}년 ${m}월 기준 데이터`;
+}
+
+function getGap(ind){
+  if(ind.type==='qual') return null;
+  const f = PDCA_EXTRA[ind.id]?.forecast;
+  const t = effTarget(ind);
+  if(f===undefined||f===''||f===null||t===null||t===undefined) return null;
+  const fv = parseFloat(f); if(isNaN(fv)) return null;
+  return ind.direction==='higher' ? Math.round((fv-t)*100)/100 : Math.round((t-fv)*100)/100;
+}
+function getYoY(ind){
+  const a = effActual(ind);
+  if(a===null||a===undefined||typeof a!=='number'||ind.prev===null||ind.prev===undefined) return null;
+  return Math.round((a-ind.prev)*100)/100;
+}
+function attachLabel(a){
+  return `📎 ${a.name}${a.docNo?' · '+a.docNo:''}${a.date?' · '+a.date:''}`;
+}
+function renderAttachList(id){
+  const list = ATTACH[id]||[];
+  if(!list.length) return `<div class="attach-summary-note">등록된 첨부자료가 없습니다.</div>`;
+  return `<div class="attach-list">${list.map((a,idx)=>`
+    <div class="attach-chip"><span>${attachLabel(a)}</span><button data-id="${id}" data-idx="${idx}" class="attach-remove">✕</button></div>
+  `).join('')}</div>`;
+}
+function renderPdcaFilterTabs(){
+  const tabs = [{key:'all',name:'전체'}].concat(CATEGORIES);
+  document.getElementById('pdca-filter-tabs').innerHTML = tabs.map(t=>{
+    const cnt = t.key==='all'?INDICATORS.length:INDICATORS.filter(i=>i.cat===t.key).length;
+    return `<button class="pill-tab ${pdcaFilterCat===t.key?'active':''}" data-cat="${t.key}">${t.name} (${cnt})</button>`;
+  }).join('');
+  document.querySelectorAll('#pdca-filter-tabs .pill-tab').forEach(b=>{
+    b.addEventListener('click',()=>{ pdcaFilterCat=b.getAttribute('data-cat'); renderPdcaFilterTabs(); renderPdcaTable(); renderPdcaManagePanel(); });
+  });
+}
+function pdcaFilteredList(){
+  return pdcaFilterCat==='all' ? INDICATORS.slice() : INDICATORS.filter(i=>i.cat===pdcaFilterCat);
+}
+function renderPdcaTable(){
+  let list = pdcaFilteredList();
+  document.getElementById('pdca-tbody').innerHTML = list.map(ind=>{
+    const s = getStatus(ind);
+    const sub = hasSubs(ind);
+    const t = effTarget(ind), a = effActual(ind);
+    const extra = PDCA_EXTRA[ind.id] || {};
+    const gap = getGap(ind);
+    const yoy = getYoY(ind);
+    const checkColor = s==='red'?'var(--bad-bg)':s==='yellow'?'var(--warn-bg)':s==='green'?'var(--good-bg)':'var(--gray-bg)';
+    const checkText = s==='red'?'var(--bad-text)':s==='yellow'?'var(--warn-text)':s==='green'?'var(--good-text)':'var(--gray-text)';
+    return `<tr>
+      <td class="cell-strong" style="background:var(--surface-2)">${ind.name}${ind.locked?'<span class="lock-badge">🔒</span>':''}${sub?'<br><span style="font-size:10px;color:var(--text-3);font-weight:400">하위지표 '+ind.subs.length+'개 가중합산</span>':''}<br><span style="font-size:10px;color:var(--text-3);font-weight:400">${catName(ind.cat)} · ${ind.type==='qual'?'정성':'정량'} · ${ind.unit}</span></td>
+      <td class="cell-plan"><span class="computed-val" style="width:100%;text-align:center;display:block">${displayVal(ind,t)}</span></td>
+      <td class="cell-do"><span class="computed-val" style="width:100%;text-align:center;display:block">${displayVal(ind,a)}</span></td>
+      <td class="cell-do"><input class="cell-input wide" type="number" step="0.1" value="${ind.prev??''}" data-id="${ind.id}" data-f="prev"></td>
+      <td class="cell-do" style="text-align:center">${yoy===null?'—':(yoy>=0?'▲':'▼')+Math.abs(yoy)}</td>
+      <td class="cell-sensor">${ind.type==='qual' ? `<span style="font-size:11px;color:var(--text-3)">해당없음</span>` : (extra.forecast!==undefined && extra.forecast!==null && extra.forecast!=='' ? `<span class="computed-val" style="width:100%;text-align:center;display:block" title="지표 관리에서 자동 반영">${extra.forecast}</span>` : `<span style="font-size:11px;color:var(--text-3)">지표 관리에서 입력</span>`)}</td>
+      <td><div class="check-tag" style="background:${checkColor};color:${checkText}">${statusLabel(s)}${gap!==null?'<br>'+(gap>=0?'+':'')+gap:''}</div></td>
+      ${ind.type==='qual' ? `
+      <td class="cell-analyze" colspan="2">
+        <div class="qual-pdca-grid">
+          ${[0,1].map(hi=>`<div class="qual-pdca-col">
+            <div class="qual-pdca-head">${hi===0?'상반기':'하반기(최종)'}</div>
+            <label>보완점</label>
+            <textarea class="textarea" data-id="${ind.id}" data-hi="${hi}" data-pf="improvement" placeholder="보완이 필요한 점...">${ind.half[hi].improvement||''}</textarea>
+            <label>향후추진계획</label>
+            <textarea class="textarea" data-id="${ind.id}" data-hi="${hi}" data-pf="nextPlan" placeholder="향후 추진계획...">${ind.half[hi].nextPlan||''}</textarea>
+          </div>`).join('')}
+        </div>
+      </td>` : `
+      <td class="cell-analyze"><textarea class="textarea" data-id="${ind.id}" data-f="cause" placeholder="원인 분석...">${extra.cause??''}</textarea></td>
+      <td class="cell-act">
+        <textarea class="textarea" data-id="${ind.id}" data-f="action" placeholder="행정 조치...">${extra.action??''}</textarea>
+        <div class="deadline-row"><label>조치기한</label><input type="date" value="${extra.deadline??''}" data-id="${ind.id}" data-f="deadline"></div>
+      </td>`}
+      <td class="cell-act">
+        <button class="btn btn-outline btn-sm attach-open" data-id="${ind.id}" style="width:100%">＋ 첨부 추가</button>
+        ${renderAttachList(ind.id)}
+      </td>
+    </tr>`;
+  }).join('') || `<tr><td colspan="10" class="empty-row">조건에 맞는 지표가 없습니다</td></tr>`;
+
+  document.querySelectorAll('#pdca-tbody textarea[data-pf]').forEach(el=>{
+    el.addEventListener('change',()=>{
+      const id=el.getAttribute('data-id'), hi=parseInt(el.getAttribute('data-hi')), pf=el.getAttribute('data-pf');
+      const ind = INDICATORS.find(i=>i.id===id);
+      if(!ind || !ind.half || !ind.half[hi]) return;
+      ind.half[hi][pf] = el.value;
+    });
+  });
+  document.querySelectorAll('#pdca-tbody input[data-f], #pdca-tbody textarea[data-f]').forEach(el=>{
+    el.addEventListener('change',()=>{
+      const id=el.getAttribute('data-id'), f=el.getAttribute('data-f');
+      if(f==='prev'){
+        const ind = INDICATORS.find(i=>i.id===id);
+        ind[f] = el.value===''?null:parseFloat(el.value);
+        renderDashboard(); renderIndTable(); renderKdTable();
+      } else {
+        if(!PDCA_EXTRA[id]) PDCA_EXTRA[id]={};
+        PDCA_EXTRA[id][f]=el.value;
+      }
+      renderPdcaTable(); renderPdcaManagePanel();
+    });
+  });
+  document.querySelectorAll('.attach-open').forEach(btn=>{
+    btn.addEventListener('click',()=>{ openGenericModal({type:'pdca', id:btn.getAttribute('data-id')}); });
+  });
+  document.querySelectorAll('.attach-remove').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const id=btn.getAttribute('data-id'), idx=parseInt(btn.getAttribute('data-idx'));
+      ATTACH[id].splice(idx,1);
+      renderPdcaTable(); renderPdcaManagePanel();
+    });
+  });
+}
+
+function isOverdue(id){
+  const ex = PDCA_EXTRA[id];
+  if(!ex || !ex.deadline) return false;
+  const dl = new Date(ex.deadline);
+  if(isNaN(dl.getTime())) return false;
+  const notResolved = !ex.action || ex.action.trim()==='';
+  return dl.getTime() < Date.now() && notResolved;
+}
+function manageCardHtml(title, cls, items, reasonFn){
+  const shown = items.slice(0,3);
+  const more = items.length>3 ? `<div class="manage-more">~ 외 ${items.length-3}건</div>` : '';
+  const body = items.length
+    ? shown.map(i=>`<div class="manage-item"><b>${i.name}</b><span class="reason">${reasonFn(i)}</span></div>`).join('') + more
+    : `<div class="manage-empty">해당 사항 없음</div>`;
+  return `<div class="manage-card ${cls}"><h4>${title}<span class="mc-cnt">${items.length}건</span></h4>${body}</div>`;
+}
+function renderPdcaManagePanel(){
+  const list = pdcaFilteredList();
+  const redList = list.filter(i=>getStatus(i)==='red');
+  const grayList = list.filter(i=>getStatus(i)==='gray');
+  const overdueList = list.filter(i=>isOverdue(i.id));
+  document.getElementById('pdca-manage-panel').innerHTML =
+    manageCardHtml('목표 미달 (Red)', 'red', redList, i=>alarmText(i,'red')) +
+    manageCardHtml('실적 미입력', 'gray', grayList, ()=>'실적 데이터가 아직 입력되지 않았습니다.') +
+    manageCardHtml('조치 기한 경과', 'teal', overdueList, i=>`조치기한(${PDCA_EXTRA[i.id]?.deadline}) 경과 · 행정조치 미입력/미해결`);
+}
+
+// ============================================================
+// 공용 모달 (PDCA 첨부추가 / 하위지표 근거자료 업로드)
+// ============================================================
+let modalCtx = null;
+function openGenericModal(ctx){
+  modalCtx = ctx;
+  document.getElementById('modal-title').textContent = ctx.type==='pdca' ? '첨부 자료 추가' : '근거자료 업로드';
+  document.getElementById('modal-file-input').value='';
+  document.getElementById('modal-name-input').value='';
+  document.getElementById('modal-docno-input').value='';
+  document.getElementById('modal-date-input').value='';
+  document.getElementById('generic-modal').classList.add('open');
+  document.getElementById('modal-name-input').focus();
+}
+function closeGenericModal(){
+  document.getElementById('generic-modal').classList.remove('open');
+  modalCtx=null;
+}
+document.getElementById('modal-file-input').addEventListener('change', (e)=>{
+  const f = e.target.files && e.target.files[0];
+  if(!f) return;
+  const nameInput = document.getElementById('modal-name-input');
+  if(!nameInput.value.trim()) nameInput.value = f.name;
+});
+document.getElementById('modal-cancel-btn').addEventListener('click', closeGenericModal);
+document.getElementById('generic-modal').addEventListener('click', (e)=>{ if(e.target.id==='generic-modal') closeGenericModal(); });
+document.getElementById('modal-confirm-btn').addEventListener('click', ()=>{
+  if(!modalCtx) return;
+  const fileEl = document.getElementById('modal-file-input');
+  const file = fileEl.files && fileEl.files[0];
+  const name = document.getElementById('modal-name-input').value.trim() || (file?file.name:'');
+  const docNo = document.getElementById('modal-docno-input').value.trim();
+  const date = document.getElementById('modal-date-input').value;
+  if(!name){ showToast('자료명을 입력하거나 파일을 선택해주세요.'); return; }
+  const entry = {name, date, docNo, fileName: file?file.name:''};
+  if(modalCtx.type==='pdca'){
+    const id = modalCtx.id;
+    if(!ATTACH[id]) ATTACH[id]=[];
+    ATTACH[id].push(entry);
+    renderPdcaTable(); renderPdcaManagePanel();
+  } else {
+    const ind = INDICATORS.find(i=>i.id===modalCtx.id);
+    const sb = ind.subs.find(x=>x.id===modalCtx.subId);
+    if(!sb.evidence) sb.evidence=[];
+    sb.evidence.push(entry);
+    renderIndTable();
+  }
+  closeGenericModal();
+  showToast('자료가 추가되었습니다.');
+});
+
+// ============================================================
+// STRUCTURE PAGE (지표체계 및 KPI 관리)
+// ============================================================
+function renderCatGrid(){
+  document.getElementById('cat-count').textContent = CATEGORIES.length+'개 영역';
+  document.getElementById('cat-grid').innerHTML = CATEGORIES.map(c=>{
+    const cnt = INDICATORS.filter(i=>i.cat===c.key).length;
+    return `<div class="cat-def-card">
+      <div class="cdc-name">${c.name}</div>
+      <div class="cdc-desc">${c.desc}</div>
+      <div class="cdc-foot"><span class="cdc-count">지표 ${cnt}개</span></div>
+    </div>`;
+  }).join('');
+}
+
+let kdSearchQ = '';
+let kdExpandedSet = new Set();
+let kdStrategyExpandedSet = new Set();
+let kdFocusSubId = null;
+
+function renderKdFilterTabs(){
+  const tabs = [{key:'all',name:'전체'}].concat(CATEGORIES).concat([{key:'stratmgmt',name:'🧭 전략방향 및 과제관리'}]);
+  document.getElementById('kd-filter-tabs').innerHTML = tabs.map(t=>{
+    const cnt = t.key==='all'?INDICATORS.length:(t.key==='stratmgmt'?null:INDICATORS.filter(i=>i.cat===t.key).length);
+    return `<button class="pill-tab ${kdFilterCat===t.key?'active':''}" data-cat="${t.key}">${t.name}${cnt===null?'':` (${cnt})`}</button>`;
+  }).join('');
+  document.querySelectorAll('#kd-filter-tabs .pill-tab').forEach(b=>{
+    b.addEventListener('click',()=>{ kdFilterCat=b.getAttribute('data-cat'); renderKdFilterTabs(); renderKdTable(); });
+  });
+}
+
+function qTargetCellHtml(ind, qi, isLast){
+  const v = ind.qTarget ? ind.qTarget[qi] : null;
+  return `<input class="cell-input qtr${isLast?' final-q':''}" type="number" step="0.1" value="${v===null||v===undefined?'':v}" data-id="${ind.id}" data-qtf="target" data-qi="${qi}" ${ind.locked?'disabled':''}>`;
+}
+function halfTargetTdHtml(ind){
+  return [0,1].map(hi=>{
+    const h = ind.half[hi];
+    const label = hi===0?'상반기 목표':'하반기 목표(최종)';
+    return `<td colspan="2" class="half-target-cell">
+      <div class="qtr-target-label">${label}${hi===1?'<span class="required-mark">*</span>':''}</div>
+      ${gradeHandleHtml(h.targetGrade, `data-id="${ind.id}" data-hi="${hi}" data-kind="target"`, ind.locked)}
+    </td>`;
+  }).join('');
+}
+function strategyLinkPanelHtml(ind){
+  const stg = ind.strategy || strategyDefault();
+  const sdList = strategySDList();
+  const stList = strategyST(stg.sd);
+  const ptList = strategyPT(stg.sd, stg.st);
+  const atList = strategyAT(stg.sd, stg.st, stg.pt);
+  const row = (lvl, label, options, currentId) => `
+    <div class="strategy-handle-row">
+      <label>${label}</label>
+      ${optionHandleHtml(options, currentId, `data-id="${ind.id}" data-lvl="${lvl}"`, ind.locked)}
+    </div>`;
+  return `<tr class="strategy-link-row"><td colspan="15" style="padding:0">
+    <div class="strategy-link-panel">
+      <div class="strategy-link-head">🧭 발전계획 전략체계 연계 <span class="sub-hint">드롭다운에서 이 지표가 속한 전략방향·전략과제·세부과제·실행과제를 선택하세요</span></div>
+      <div class="strategy-handle-grid">
+        ${row('sd','전략방향', sdList, stg.sd)}
+        ${row('st','전략과제', stList, stg.st)}
+        ${row('pt','세부과제', ptList, stg.pt)}
+        ${row('at','실행과제', atList, stg.at)}
+      </div>
+    </div>
+  </td></tr>`;
+}
+
+let stratMgmtSel = {sd:null, st:null, pt:null};
+function renderStrategyManage(){
+  if(!stratMgmtSel.sd || !STRATEGY_TREE.find(x=>x.id===stratMgmtSel.sd)) stratMgmtSel.sd = STRATEGY_TREE[0]?.id || null;
+  const sdList = strategySDList();
+  const stList = stratMgmtSel.sd ? strategyST(stratMgmtSel.sd) : [];
+  if(!stratMgmtSel.st || !stList.find(x=>x.id===stratMgmtSel.st)) stratMgmtSel.st = stList[0]?.id || null;
+  const ptList = (stratMgmtSel.sd && stratMgmtSel.st) ? strategyPT(stratMgmtSel.sd, stratMgmtSel.st) : [];
+  if(!stratMgmtSel.pt || !ptList.find(x=>x.id===stratMgmtSel.pt)) stratMgmtSel.pt = ptList[0]?.id || null;
+  const atList = (stratMgmtSel.sd && stratMgmtSel.st && stratMgmtSel.pt) ? strategyAT(stratMgmtSel.sd, stratMgmtSel.st, stratMgmtSel.pt) : [];
+
+  const col = (lvl, title, items, selId, onAdd) => `
+    <div class="strategy-manage-col">
+      <div class="strategy-manage-col-head"><span>${title} (${items.length})</span></div>
+      ${items.map(it=>`<div class="strategy-manage-item ${it.id===selId?'active':''}" data-lvl="${lvl}" data-id="${it.id}">
+        <input class="cell-input" type="text" value="${it.name}" data-lvl="${lvl}" data-id="${it.id}" data-edit="name">
+        <button class="btn btn-sm btn-danger-o sm-del" data-lvl="${lvl}" data-id="${it.id}">삭제</button>
+      </div>`).join('') || '<div class="empty-row" style="padding:10px 0">항목 없음</div>'}
+      <button class="btn btn-outline btn-sm strategy-manage-add" data-lvl="${lvl}">＋ 추가</button>
+    </div>`;
+
+  document.getElementById('strategy-manage-root').innerHTML = `
+    <div class="strategy-manage-cols">
+      ${col('sd','전략방향', sdList, stratMgmtSel.sd)}
+      ${col('st','전략과제', stList, stratMgmtSel.st)}
+      ${col('pt','세부과제', ptList, stratMgmtSel.pt)}
+      ${col('at','실행과제', atList, null)}
+    </div>`;
+
+  document.querySelectorAll('#strategy-manage-root .strategy-manage-item').forEach(el=>{
+    el.addEventListener('click', (e)=>{
+      if(e.target.closest('input') || e.target.closest('button')) return;
+      const lvl = el.getAttribute('data-lvl'), id = el.getAttribute('data-id');
+      if(lvl==='sd'){ stratMgmtSel.sd=id; stratMgmtSel.st=null; stratMgmtSel.pt=null; }
+      else if(lvl==='st'){ stratMgmtSel.st=id; stratMgmtSel.pt=null; }
+      else if(lvl==='pt'){ stratMgmtSel.pt=id; }
+      renderStrategyManage();
+    });
+  });
+  document.querySelectorAll('#strategy-manage-root input[data-edit="name"]').forEach(inp=>{
+    inp.addEventListener('change', ()=>{
+      const lvl = inp.getAttribute('data-lvl'), id = inp.getAttribute('data-id');
+      let node = null;
+      if(lvl==='sd') node = STRATEGY_TREE.find(x=>x.id===id);
+      else if(lvl==='st') node = strategyST(stratMgmtSel.sd).find(x=>x.id===id);
+      else if(lvl==='pt') node = strategyPT(stratMgmtSel.sd, stratMgmtSel.st).find(x=>x.id===id);
+      else node = strategyAT(stratMgmtSel.sd, stratMgmtSel.st, stratMgmtSel.pt).find(x=>x.id===id);
+      if(node){ node.name = inp.value; }
+      renderKdTable();
+    });
+  });
+  document.querySelectorAll('#strategy-manage-root .sm-del').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const lvl = btn.getAttribute('data-lvl'), id = btn.getAttribute('data-id');
+      const usedBy = INDICATORS.some(i=>i.strategy && i.strategy[lvl]===id);
+      if(usedBy && !confirm('이 항목을 참조하는 정성지표가 있습니다. 삭제하면 해당 지표의 연계가 기본값으로 재설정됩니다. 계속할까요?')) return;
+      if(lvl==='sd'){ if(STRATEGY_TREE.length<=1){ alert('전략방향은 최소 1개 이상 있어야 합니다.'); return; } const i=STRATEGY_TREE.findIndex(x=>x.id===id); STRATEGY_TREE.splice(i,1); if(stratMgmtSel.sd===id) stratMgmtSel.sd=null; }
+      else if(lvl==='st'){ const subs=strategyST(stratMgmtSel.sd); if(subs.length<=1){ alert('전략과제는 최소 1개 이상 있어야 합니다.'); return; } const i=subs.findIndex(x=>x.id===id); subs.splice(i,1); if(stratMgmtSel.st===id) stratMgmtSel.st=null; }
+      else if(lvl==='pt'){ const tasks=strategyPT(stratMgmtSel.sd,stratMgmtSel.st); if(tasks.length<=1){ alert('세부과제는 최소 1개 이상 있어야 합니다.'); return; } const i=tasks.findIndex(x=>x.id===id); tasks.splice(i,1); if(stratMgmtSel.pt===id) stratMgmtSel.pt=null; }
+      else { const acts=strategyAT(stratMgmtSel.sd,stratMgmtSel.st,stratMgmtSel.pt); if(acts.length<=1){ alert('실행과제는 최소 1개 이상 있어야 합니다.'); return; } const i=acts.findIndex(x=>x.id===id); acts.splice(i,1); }
+      INDICATORS.forEach(i=>{ if(i.type==='qual') i.strategy = ensureValidStrategy(i.strategy); });
+      renderStrategyManage(); renderKdTable();
+    });
+  });
+  document.querySelectorAll('#strategy-manage-root .strategy-manage-add').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const lvl = btn.getAttribute('data-lvl');
+      const name = prompt('새 항목명을 입력하세요'); if(!name) return;
+      const newId = 'X'+Math.random().toString(36).slice(2,8);
+      if(lvl==='sd'){ STRATEGY_TREE.push({id:newId,name,subs:[]}); }
+      else if(lvl==='st'){ strategyST(stratMgmtSel.sd).push({id:newId,name,tasks:[]}); }
+      else if(lvl==='pt'){ strategyPT(stratMgmtSel.sd,stratMgmtSel.st).push({id:newId,name,actions:[]}); }
+      else { strategyAT(stratMgmtSel.sd,stratMgmtSel.st,stratMgmtSel.pt).push({id:newId,name}); }
+      renderStrategyManage();
+    });
+  });
+}
+
+function renderKdTable(){
+  const mgmtBlock = document.getElementById('kd-stratmgmt-block');
+  const tblBlock = document.getElementById('kd-table-block');
+  if(kdFilterCat==='stratmgmt'){
+    if(mgmtBlock) mgmtBlock.style.display='';
+    if(tblBlock) tblBlock.style.display='none';
+    renderStrategyManage();
+    return;
+  } else {
+    if(mgmtBlock) mgmtBlock.style.display='none';
+    if(tblBlock) tblBlock.style.display='';
+  }
+  let list = kdFilterCat==='all' ? INDICATORS.slice() : INDICATORS.filter(i=>i.cat===kdFilterCat);
+  if(kdSearchQ) list = list.filter(i=>i.name.toLowerCase().includes(kdSearchQ.toLowerCase()));
+  document.getElementById('kd-tbody').innerHTML = list.map(ind=>{
+    const sub = hasSubs(ind);
+    const isOpen = kdExpandedSet.has(ind.id);
+    const stratOpen = kdStrategyExpandedSet.has(ind.id);
+    const t = effTarget(ind);
+    const locked = !!ind.locked;
+    const subToggleLabel = `${isOpen?'▾':'▸'} 하위지표 관리${sub?` ${ind.subs.length}개`:''}`;
+    const stratToggleLabel = `${stratOpen?'▾':'▸'} 발전계획 연계`;
+    let qtrTd;
+    if(ind.type==='qual'){
+      qtrTd = halfTargetTdHtml(ind);
+    } else if(sub){
+      qtrTd = `<td colspan="4"><span class="computed-val" title="하위지표 가중합산 자동계산">${t===null||t===undefined?'—':fmtNum(t)+ind.unit}</span></td>`;
+    } else {
+      const targetMissing = !ind.qTarget || ind.qTarget[3]===null || ind.qTarget[3]===undefined;
+      qtrTd = [0,1,2,3].map(qi=>`<td>${qTargetCellHtml(ind, qi, qi===3)}${qi===3&&targetMissing?'<div style="font-size:9px;color:var(--bad-text);margin-top:3px">필수</div>':''}</td>`).join('');
+    }
+    let row = `<tr class="${ind.type==='qual'?'qual-row':''}">
+      <td style="font-size:11px;color:var(--text-3);font-weight:700">${ind.id}</td>
+      <td><select class="select" style="padding:5px 7px;font-size:11.5px" data-id="${ind.id}" data-f="cat" ${locked?'disabled':''}>
+        ${CATEGORIES.map(c=>`<option value="${c.key}" ${ind.cat===c.key?'selected':''}>${c.name}</option>`).join('')}
+      </select></td>
+      <td><select class="select" style="padding:5px 7px;font-size:11.5px" data-id="${ind.id}" data-f="type" ${locked?'disabled':''}>
+        <option value="quant" ${ind.type!=='qual'?'selected':''}>정량지표</option>
+        <option value="qual" ${ind.type==='qual'?'selected':''}>정성지표</option>
+      </select></td>
+      <td><input class="cell-input wide" type="text" value="${ind.name}" data-id="${ind.id}" data-f="name" ${locked?'disabled':''}>
+        <div class="name-link-row">
+          <button class="strategy-toggle" data-id="${ind.id}">${stratToggleLabel}</button>
+          <button class="sub-toggle" data-id="${ind.id}" ${locked&&!sub?'disabled':''}>${subToggleLabel}</button>
+        </div>
+      </td>
+      <td><input class="cell-input" style="width:46px" type="text" value="${ind.unit}" data-id="${ind.id}" data-f="unit" ${locked?'disabled':''}></td>
+      <td><select class="select" style="padding:5px 7px;font-size:11.5px" data-id="${ind.id}" data-f="direction" ${locked?'disabled':''}>
+        <option value="higher" ${ind.direction==='higher'?'selected':''}>↑ 높을수록</option>
+        <option value="lower" ${ind.direction==='lower'?'selected':''}>↓ 낮을수록</option>
+      </select></td>
+      <td><input class="cell-input" type="number" step="0.1" value="${ind.prev??''}" placeholder="선택입력" data-id="${ind.id}" data-f="prev" ${locked?'disabled':''}></td>
+      <td><input class="cell-input" type="number" step="0.1" value="${ind.baseline??''}" placeholder="선택입력" data-id="${ind.id}" data-f="baseline" ${locked?'disabled':''}></td>
+      ${qtrTd}
+      <td><input class="cell-input wide" type="text" value="${ind.dept}" data-id="${ind.id}" data-f="dept" ${locked?'disabled':''}></td>
+      <td style="text-align:center"><button class="btn btn-sm btn-lock kd-lock" data-id="${ind.id}">${locked?'🔓 잠금해제':'🔒 지표확정'}</button></td>
+      <td style="text-align:center"><button class="btn btn-sm btn-danger-o kd-del" data-id="${ind.id}" ${locked?'disabled title="잠금 해제 후 삭제 가능"':''}>삭제</button></td>
+    </tr>`;
+    if(stratOpen){
+      row += strategyLinkPanelHtml(ind);
+    }
+    if(isOpen){
+      row += `<tr class="sub-row"><td colspan="15" style="padding:0">
+        <div class="sub-panel">
+          <div class="sub-panel-head"><span>하위지표 관리<span class="sub-hint">가중치 합계가 1이 되도록, 계산식은 숫자와 +,-,*,/,( ) 로 입력하세요</span></span>${sub?weightStatusHtml(ind):''}</div>
+          <table class="sub-table">
+            <thead><tr><th>하위지표명</th><th style="width:64px">단위</th><th style="width:80px">기준값</th><th style="width:90px">가중치(0~1)</th><th style="width:150px">계산식</th><th style="width:90px">목표값(자동)</th><th style="width:56px">삭제</th></tr></thead>
+            <tbody>
+              ${(ind.subs||[]).map(sb=>{
+                const calc = safeEval(sb.targetFormula);
+                const su = subUnit(ind,sb);
+                return `<tr>
+                <td><input class="cell-input wide sub-name-input" type="text" value="${sb.name}" data-id="${ind.id}" data-subid="${sb.id}" data-sf="name" id="subname-${sb.id}" ${locked?'disabled':''}></td>
+                <td><input class="cell-input" style="width:56px" type="text" value="${sb.unit??''}" placeholder="${ind.unit}" data-id="${ind.id}" data-subid="${sb.id}" data-sf="unit" ${locked?'disabled':''}></td>
+                <td><input class="cell-input" type="number" step="0.1" value="${sb.baseline??''}" placeholder="선택입력" data-id="${ind.id}" data-subid="${sb.id}" data-sf="baseline" ${locked?'disabled':''}></td>
+                <td><input class="cell-input" type="number" step="0.01" min="0" max="1" value="${sb.weight}" data-id="${ind.id}" data-subid="${sb.id}" data-sf="weight" ${locked?'disabled':''}></td>
+                <td><input class="cell-input wide formula-input${calc.error?' input-error':''}" type="text" placeholder="예: 90*1.05" value="${sb.targetFormula??''}" data-id="${ind.id}" data-subid="${sb.id}" data-sf="targetFormula" ${locked?'disabled':''}></td>
+                <td><span class="computed-val" style="width:100%;text-align:center">${calc.error?'수식 오류':(calc.value===null?'—':fmtNum(calc.value)+su)}</span></td>
+                <td style="text-align:center"><button class="btn btn-sm btn-danger-o sub-del" data-id="${ind.id}" data-subid="${sb.id}" ${locked?'disabled':''}>삭제</button></td>
+              </tr>`;}).join('') || '<tr><td colspan="7" class="empty-row">등록된 하위지표가 없습니다</td></tr>'}
+            </tbody>
+          </table>
+          <div style="padding:10px 16px 14px"><button class="btn btn-outline btn-sm sub-add" data-id="${ind.id}" ${locked?'disabled':''}>＋ 하위지표 추가</button></div>
+        </div>
+      </td></tr>`;
+    }
+    return row;
+  }).join('') || `<tr><td colspan="15" class="empty-row">등록된 지표가 없습니다</td></tr>`;
+
+  if(kdFocusSubId){
+    const el = document.getElementById('subname-'+kdFocusSubId);
+    if(el){ el.focus(); el.select(); }
+    kdFocusSubId = null;
+  }
+
+  document.querySelectorAll('#kd-tbody [data-f]').forEach(el=>{
+    el.addEventListener('change',()=>{
+      const id=el.getAttribute('data-id'), f=el.getAttribute('data-f');
+      const ind = INDICATORS.find(i=>i.id===id);
+      if(ind.locked) { renderKdTable(); return; }
+      if(f==='baseline'||f==='prev') ind[f]=el.value===''?null:parseFloat(el.value);
+      else if(f==='cat'){
+        ind[f] = el.value;
+      }
+      else if(f==='type'){
+        ind.type = el.value;
+        if(ind.type==='qual'){
+          if(!ind.half) ind.half=[emptyHalf(), emptyHalf()];
+          ind.strategy = ensureValidStrategy(ind.strategy);
+        } else {
+          if(!ind.qTarget) ind.qTarget=[null,null,null,(ind.target!==undefined&&ind.target!==null)?ind.target:null];
+          if(!ind.qActual) ind.qActual=[null,null,null,(ind.actual!==undefined&&ind.actual!==null&&ind.actual!=='')?ind.actual:null];
+        }
+      }
+      else ind[f]=el.value;
+      renderKdTable(); renderDashboard(); renderIndTable(); renderPdcaTable(); renderCatGrid(); renderPdcaManagePanel();
+    });
+  });
+  document.querySelectorAll('#kd-tbody .half-target-cell select[data-kind="target"]').forEach(r=>{
+    r.addEventListener('change',()=>{
+      const id=r.getAttribute('data-id'), hi=parseInt(r.getAttribute('data-hi'));
+      const ind = INDICATORS.find(i=>i.id===id);
+      if(ind.locked){ renderKdTable(); return; }
+      ind.half[hi].targetGrade = parseInt(r.value);
+      if(hi===1) ind.target = ind.half[1].targetGrade;
+      renderKdTable(); renderDashboard(); renderIndTable(); renderPdcaTable(); renderPdcaManagePanel();
+    });
+  });
+  document.querySelectorAll('#kd-tbody .strategy-handle-grid select.handle-select').forEach(r=>{
+    const lvl = r.getAttribute('data-lvl');
+    const id = r.getAttribute('data-id');
+    const ind0 = INDICATORS.find(i=>i.id===id);
+    const stg0 = (ind0 && ind0.strategy) || strategyDefault();
+    let optsForLvl;
+    if(lvl==='sd') optsForLvl = strategySDList();
+    else if(lvl==='st') optsForLvl = strategyST(stg0.sd);
+    else if(lvl==='pt') optsForLvl = strategyPT(stg0.sd, stg0.st);
+    else optsForLvl = strategyAT(stg0.sd, stg0.st, stg0.pt);
+    r.addEventListener('change',()=>{
+      const optId = r.value;
+      const ind = INDICATORS.find(i=>i.id===id);
+      if(!ind) return;
+      if(ind.locked){ renderKdTable(); return; }
+      ind.strategy = ensureValidStrategy(ind.strategy || strategyDefault());
+      const opt = optsForLvl.find(o=>o.id===optId);
+      if(!opt) return;
+      if(lvl==='sd'){
+        ind.strategy.sd = opt.id;
+        ind.strategy.st = strategyST(opt.id)[0]?.id;
+        ind.strategy.pt = strategyPT(opt.id, ind.strategy.st)[0]?.id;
+        ind.strategy.at = strategyAT(opt.id, ind.strategy.st, ind.strategy.pt)[0]?.id;
+      } else if(lvl==='st'){
+        ind.strategy.st = opt.id;
+        ind.strategy.pt = strategyPT(ind.strategy.sd, opt.id)[0]?.id;
+        ind.strategy.at = strategyAT(ind.strategy.sd, opt.id, ind.strategy.pt)[0]?.id;
+      } else if(lvl==='pt'){
+        ind.strategy.pt = opt.id;
+        ind.strategy.at = strategyAT(ind.strategy.sd, ind.strategy.st, opt.id)[0]?.id;
+      } else {
+        ind.strategy.at = opt.id;
+      }
+      renderKdTable();
+    });
+  });
+  document.querySelectorAll('#kd-tbody [data-qtf]').forEach(el=>{
+    el.addEventListener('change',()=>{
+      const id=el.getAttribute('data-id'), qi=parseInt(el.getAttribute('data-qi'));
+      const ind = INDICATORS.find(i=>i.id===id);
+      if(ind.locked){ renderKdTable(); return; }
+      if(!ind.qTarget) ind.qTarget=[null,null,null,null];
+      const v = el.value===''?null:parseFloat(el.value);
+      ind.qTarget[qi]=v;
+      if(qi===3) ind.target=v;
+      renderKdTable(); renderDashboard(); renderIndTable(); renderPdcaTable(); renderPdcaManagePanel();
+    });
+  });
+  document.querySelectorAll('#kd-tbody [data-sf]').forEach(el=>{
+    el.addEventListener('change',()=>{
+      const id=el.getAttribute('data-id'), subId=el.getAttribute('data-subid'), sf=el.getAttribute('data-sf');
+      const ind = INDICATORS.find(i=>i.id===id);
+      if(ind.locked){ renderKdTable(); return; }
+      const sb = ind.subs.find(x=>x.id===subId);
+      if(sf==='weight'||sf==='baseline') sb[sf]=el.value===''?null:parseFloat(el.value);
+      else if(sf==='targetFormula'){ sb.targetFormula=el.value; const c=safeEval(el.value); sb.target = c.error?sb.target:c.value; }
+      else sb[sf]=el.value;
+      renderKdTable(); renderDashboard(); renderIndTable(); renderPdcaTable();
+    });
+  });
+  document.querySelectorAll('.sub-toggle').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const id=btn.getAttribute('data-id');
+      if(kdExpandedSet.has(id)) kdExpandedSet.delete(id); else kdExpandedSet.add(id);
+      renderKdTable();
+    });
+  });
+  document.querySelectorAll('#kd-tbody .strategy-toggle').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const id=btn.getAttribute('data-id');
+      if(kdStrategyExpandedSet.has(id)) kdStrategyExpandedSet.delete(id); else kdStrategyExpandedSet.add(id);
+      renderKdTable();
+    });
+  });
+  document.querySelectorAll('.sub-add').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const id=btn.getAttribute('data-id');
+      const ind = INDICATORS.find(i=>i.id===id);
+      if(ind.locked) return;
+      if(!ind.subs) ind.subs=[];
+      ind._subSeq = (ind._subSeq||0)+1;
+      const newSubId = id+'-S'+ind._subSeq;
+      ind.subs.push({id:newSubId, name:'새 하위지표', unit:ind.unit, baseline:null, weight:0, targetFormula:'', target:null, actual:null, qActual:[null,null,null,null], evidence:[]});
+      kdExpandedSet.add(id);
+      kdFocusSubId = newSubId;
+      renderKdTable(); renderDashboard(); renderIndTable(); renderPdcaTable();
+      showToast('하위지표가 추가되었습니다. 가중치와 계산식을 입력해주세요.');
+    });
+  });
+  document.querySelectorAll('.sub-del').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const id=btn.getAttribute('data-id'), subId=btn.getAttribute('data-subid');
+      const ind = INDICATORS.find(i=>i.id===id);
+      if(ind.locked) return;
+      ind.subs = ind.subs.filter(x=>x.id!==subId);
+      renderKdTable(); renderDashboard(); renderIndTable(); renderPdcaTable();
+    });
+  });
+  document.querySelectorAll('.kd-lock').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const id=btn.getAttribute('data-id');
+      const ind = INDICATORS.find(i=>i.id===id);
+      ind.locked = !ind.locked;
+      renderKdTable(); renderIndTable();
+      showToast(ind.locked ? `"${ind.name}" 지표가 확정·잠금되었습니다.` : `"${ind.name}" 지표 잠금이 해제되었습니다.`);
+    });
+  });
+  document.querySelectorAll('.kd-del').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const id=btn.getAttribute('data-id');
+      const ind = INDICATORS.find(i=>i.id===id);
+      if(ind && ind.locked){ showToast('잠금 해제 후 삭제할 수 있습니다.'); return; }
+      const idx=INDICATORS.findIndex(i=>i.id===id);
+      if(idx===-1) return;
+      const removed = INDICATORS.splice(idx,1)[0];
+      removed.deletedAt = new Date().toLocaleString('ko-KR');
+      DELETED.unshift(removed);
+      renderKdFilterTabs(); renderKdTable(); renderDelTable(); renderCatGrid(); renderDashboard(); renderIndTable(); renderPdcaTable();
+      showToast(`"${removed.name}" 지표가 삭제 이력으로 이동되었습니다.`);
+    });
+  });
+}
+
+function renderDelTable(){
+  document.getElementById('del-count').textContent = DELETED.length+'건';
+  document.getElementById('del-tbody').innerHTML = DELETED.map(ind=>`
+    <tr>
+      <td style="font-size:11px;color:var(--text-3);font-weight:700">${ind.id}</td>
+      <td><span class="cat-tag">${catName(ind.cat)}</span></td>
+      <td class="cell-strong">${ind.name}</td>
+      <td>${ind.target??'—'}${ind.target!==null?ind.unit:''}</td>
+      <td style="font-size:11px;color:var(--text-3)">${ind.deletedAt}</td>
+      <td style="text-align:center"><button class="btn btn-sm btn-outline del-restore" data-id="${ind.id}">복원</button></td>
+    </tr>`).join('') || `<tr><td colspan="6" class="empty-row">삭제 이력이 없습니다</td></tr>`;
+
+  document.querySelectorAll('.del-restore').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const id=btn.getAttribute('data-id');
+      const idx=DELETED.findIndex(i=>i.id===id);
+      if(idx===-1) return;
+      const restored = DELETED.splice(idx,1)[0];
+      delete restored.deletedAt;
+      INDICATORS.push(restored);
+      renderKdFilterTabs(); renderKdTable(); renderDelTable(); renderCatGrid(); renderDashboard(); renderIndTable(); renderPdcaTable();
+      showToast(`"${restored.name}" 지표가 복원되었습니다.`);
+    });
+  });
+}
+
+function addNewIndicator(){
+  const cat = (kdFilterCat!=='all' && kdFilterCat!=='stratmgmt' && CATEGORIES.find(c=>c.key===kdFilterCat)) ? kdFilterCat : CATEGORIES[0].key;
+  const num = NEXT_NUM[cat]++;
+  const prefix = {disclosure:'D',accredit:'A',goal:'G',devplan:'P'}[cat];
+  const id = prefix+String(num).padStart(2,'0');
+  INDICATORS.push({id,cat,type:'quant',name:'새 지표',unit:'%',baseline:null,target:null,actual:null,prev:null,direction:'higher',dept:'담당부서 미지정', locked:false, inputLocked:false, qTarget:[null,null,null,null], qActual:[null,null,null,null]});
+  renderKdFilterTabs(); renderKdTable(); renderCatGrid(); renderDashboard(); renderIndTable(); renderPdcaTable();
+  showToast('새 지표가 추가되었습니다. 내용을 입력해주세요.');
+}
+
+let NEXT_CAT_NUM = 1;
+function addNewCategory(){
+  const key = 'custom'+(NEXT_CAT_NUM++);
+  CATEGORIES.push({key, name:'새 영역', desc:'설명을 입력하세요'});
+  renderCatGrid(); renderIndFilterTabs(); renderKdFilterTabs();
+  showToast('새 영역이 추가되었습니다.');
+}
+
+// ============================================================
+// 통합 실적보고서
+// ============================================================
+let reportFilterCat = 'all';
+let reportSelectedIds = new Set();
+
+function renderReportFilterTabs(){
+  const tabs = [{key:'all',name:'전체'}].concat(CATEGORIES);
+  document.getElementById('report-filter-tabs').innerHTML = tabs.map(t=>{
+    const cnt = t.key==='all'?INDICATORS.length:INDICATORS.filter(i=>i.cat===t.key).length;
+    return `<button class="pill-tab ${reportFilterCat===t.key?'active':''}" data-cat="${t.key}">${t.name} (${cnt})</button>`;
+  }).join('');
+  document.querySelectorAll('#report-filter-tabs .pill-tab').forEach(b=>{
+    b.addEventListener('click',()=>{ reportFilterCat=b.getAttribute('data-cat'); renderReportFilterTabs(); renderReportTable(); });
+  });
+}
+function reportFilteredList(){
+  return reportFilterCat==='all' ? INDICATORS.slice() : INDICATORS.filter(i=>i.cat===reportFilterCat);
+}
+function renderReportTable(){
+  const list = reportFilteredList();
+  document.getElementById('report-tbody').innerHTML = list.map(ind=>{
+    const s = getStatus(ind); const pct = getRatioPct(ind);
+    const t = effTarget(ind), a = effActual(ind);
+    const sel = reportSelectedIds.has(ind.id);
+    return `<tr class="${sel?'report-row-sel':''}">
+      <td style="text-align:center"><input type="checkbox" data-id="${ind.id}" ${sel?'checked':''}></td>
+      <td class="cell-strong">${ind.name}<div style="font-size:10px;color:var(--text-3);font-weight:400">${catName(ind.cat)} · ${ind.type==='qual'?'정성':'정량'}</div></td>
+      <td style="font-size:11.5px">${ind.dept}</td>
+      <td><span class="computed-val">${displayVal(ind,t)}</span></td>
+      <td><span class="computed-val">${displayVal(ind,a)}</span></td>
+      <td>
+        <div class="kpi-progress-track" style="margin-bottom:4px"><div class="kpi-progress-fill s-${s}" style="width:${pct||0}%"></div></div>
+        <span style="font-size:11px;color:var(--text-3)">${pct===null?'—':pct+'%'}</span>
+      </td>
+    </tr>`;
+  }).join('') || `<tr><td colspan="6" class="empty-row">해당 영역에 지표가 없습니다</td></tr>`;
+  document.querySelectorAll('#report-tbody input[type="checkbox"]').forEach(cb=>{
+    cb.addEventListener('change', ()=>{
+      const id = cb.getAttribute('data-id');
+      if(cb.checked) reportSelectedIds.add(id); else reportSelectedIds.delete(id);
+      renderReportTable();
+    });
+  });
+  const allSelected = list.length>0 && list.every(i=>reportSelectedIds.has(i.id));
+  document.getElementById('report-select-all-btn').textContent = allSelected ? '전체 해제' : '전체 선택';
+  document.getElementById('report-select-all-checkbox').checked = allSelected;
+  document.getElementById('report-selected-count').textContent = `선택됨 ${reportSelectedIds.size}건`;
+}
+document.getElementById('report-select-all-btn').addEventListener('click', ()=>{
+  const list = reportFilteredList();
+  const allSelected = list.length>0 && list.every(i=>reportSelectedIds.has(i.id));
+  if(allSelected) list.forEach(i=>reportSelectedIds.delete(i.id));
+  else list.forEach(i=>reportSelectedIds.add(i.id));
+  renderReportTable();
+});
+document.getElementById('report-select-all-checkbox').addEventListener('change', (e)=>{
+  const list = reportFilteredList();
+  if(e.target.checked) list.forEach(i=>reportSelectedIds.add(i.id));
+  else list.forEach(i=>reportSelectedIds.delete(i.id));
+  renderReportTable();
+});
+
+function qtrCompareTableHtml(ind){
+  if(ind.type==='qual'){
+    const labels=['상반기','하반기(최종)'];
+    const rows = labels.map((l,hi)=>{
+      const h = ind.half[hi];
+      const tv = h.targetGrade===null||h.targetGrade===undefined?'—':gradeLabelOf(h.targetGrade)+'('+h.targetGrade+')';
+      const av = h.grade===null||h.grade===undefined?'—':gradeLabelOf(h.grade)+'('+h.grade+')';
+      return `<tr><td>${l}</td><td>${tv}</td><td>${av}</td><td>${h.status||'미시행'}</td></tr>`;
+    }).join('');
+    return `<table><tr><th>구분</th><th>목표 완성도</th><th>실적 완성도</th><th>진척도</th></tr>${rows}</table>`;
+  }
+  const labels=['1분기','2분기','3분기','4분기(최종)'];
+  const rows = labels.map((l,qi)=>{
+    let tv, av;
+    if(hasSubs(ind)){
+      tv = fmtNum(effTarget(ind))+ind.unit;
+      const rv = computeRollupQActual(ind, qi);
+      av = rv===null?'—':fmtNum(rv)+ind.unit;
+    } else {
+      const tvRaw = ind.qTarget?ind.qTarget[qi]:null;
+      const avRaw = ind.qActual?ind.qActual[qi]:null;
+      tv = tvRaw===null||tvRaw===undefined?'—':fmtNum(tvRaw)+ind.unit;
+      av = avRaw===null||avRaw===undefined?'—':fmtNum(avRaw)+ind.unit;
+    }
+    return `<tr><td>${l}</td><td>${tv}</td><td>${av}</td></tr>`;
+  }).join('');
+  return `<table><tr><th>분기</th><th>목표값</th><th>달성값</th></tr>${rows}</table>`;
+}
+
+function buildReportSectionHtml(ind){
+  const s = getStatus(ind);
+  const t = effTarget(ind), a = effActual(ind);
+  const extra = PDCA_EXTRA[ind.id] || {};
+  const gap = getGap(ind);
+  const yoy = getYoY(ind);
+  const attachList = ATTACH[ind.id] || [];
+  const today = new Date().toLocaleDateString('ko-KR');
+  return `<div class="report-a4">
+    <div class="rpt-title">${ind.name} 성과관리 보고서</div>
+    <div class="rpt-sub">전주대학교 정책사업지원실 · 2026학년도 · ${catName(ind.cat)} · ${ind.type==='qual'?'정성지표':'정량지표'} · 작성일 ${today}</div>
+    <table>
+      <tr><th>영역</th><td>${catName(ind.cat)}</td><th>지표유형</th><td>${ind.type==='qual'?'정성지표':'정량지표'}</td></tr>
+      <tr><th>담당부서</th><td colspan="3">${ind.dept}</td></tr>
+      <tr><th>목표값</th><td>${displayVal(ind,t)}</td><th>실적(달성값)</th><td>${displayVal(ind,a)}</td></tr>
+      <tr><th>전년실적</th><td>${ind.prev??'—'}</td><th>전년비</th><td>${yoy===null?'—':(yoy>=0?'+':'')+yoy}</td></tr>
+      <tr><th>예측치(SENSOR)</th><td>${extra.forecast??'—'}</td><th>격차(Gap)</th><td>${gap===null?'—':(gap>=0?'+':'')+gap}</td></tr>
+      <tr><th>현재 상태</th><td colspan="3">${statusLabel(s)}</td></tr>
+    </table>
+    <div class="rpt-section">${ind.type==='qual'?'반기별 목표/실적 비교':'분기별 목표/실적 비교'}</div>
+    ${qtrCompareTableHtml(ind)}
+    ${ind.type==='qual' ? ['상반기','하반기'].map((l,hi)=>{
+      const h = ind.half[hi];
+      return `<div class="rpt-section">${l} 추진 경과 및 성과</div>
+        <div class="rpt-box"><b>추진경과</b> ${ (h.progress||'').trim() || '— 입력된 내용이 없습니다 —' }\n\n<b>추진성과</b> ${ (h.outcome||'').trim() || '— 입력된 내용이 없습니다 —' }</div>`;
+    }).join('') : ''}
+    ${ind.type==='qual' ? `
+    <div class="rpt-section">보완점 및 향후추진계획 (PDCA 환류)</div>
+    <div class="rpt-half-grid">
+      ${['상반기','하반기(최종)'].map((l,hi)=>{
+        const h = ind.half[hi];
+        return `<div>
+          <div class="rpt-half-head">${l}</div>
+          <div class="rpt-box"><b>보완점</b> ${ (h.improvement||'').trim() || '— 입력된 내용이 없습니다 —' }\n\n<b>향후추진계획</b> ${ (h.nextPlan||'').trim() || '— 입력된 내용이 없습니다 —' }</div>
+        </div>`;
+      }).join('')}
+    </div>` : `
+    <div class="rpt-section">원인 분석 (ANALYZE)</div>
+    <div class="rpt-box">${(extra.cause||'').trim() || '— 입력된 원인분석 내용이 없습니다 —'}</div>
+    <div class="rpt-section">행정조치 (ACT)</div>
+    <div class="rpt-box">${(extra.action||'').trim() || '— 입력된 행정조치 내용이 없습니다 —'}${extra.deadline?`\n\n조치기한: ${extra.deadline}`:''}</div>`}
+    <div class="rpt-files">
+      <b>첨부 자료</b>
+      ${attachList.length ? `<ul>${attachList.map(a=>`<li>${attachLabel(a)}</li>`).join('')}</ul>` : '<div style="margin-top:4px;color:#8792ab">등록된 첨부자료가 없습니다.</div>'}
+    </div>
+  </div>`;
+}
+function openReportModal(){ document.getElementById('report-modal').classList.add('open'); }
+function closeReportModal(){ document.getElementById('report-modal').classList.remove('open'); }
+document.getElementById('report-gen-btn').addEventListener('click', ()=>{
+  if(!reportSelectedIds.size){ showToast('지표를 먼저 선택해주세요.'); return; }
+  const ids = INDICATORS.filter(i=>reportSelectedIds.has(i.id)).map(i=>i.id); // 지표체계 순서 유지
+  const html = ids.map(id=>buildReportSectionHtml(INDICATORS.find(i=>i.id===id))).join('');
+  document.getElementById('report-output').innerHTML = html;
+  openReportModal();
+});
+document.getElementById('report-print-btn').addEventListener('click', ()=>{ window.print(); });
+document.getElementById('report-modal-close-btn').addEventListener('click', closeReportModal);
+document.getElementById('report-modal').addEventListener('click', (e)=>{ if(e.target.id==='report-modal') closeReportModal(); });
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+const PAGE_TITLES = {dashboard:'총괄 대시보드', indicators:'지표 관리', pdca:'PDCA 환류', structure:'지표체계 및 KPI 관리', report:'통합 실적보고서'};
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active', n.getAttribute('data-page')===id));
+  document.getElementById('page-title').textContent = PAGE_TITLES[id];
+}
+document.querySelectorAll('.nav-item').forEach(n=>{
+  n.addEventListener('click',()=>showPage(n.getAttribute('data-page')));
+});
+
+// ============================================================
+// TOOLBAR EVENTS
+// ============================================================
+document.getElementById('ind-search-btn').addEventListener('click', renderIndTable);
+document.getElementById('ind-save-btn').addEventListener('click', ()=>{ renderIndTable(); showToast('저장되었습니다.'); saveToCloud(); });
+document.getElementById('ind-refresh-btn').addEventListener('click', ()=>{
+  document.getElementById('ind-search-input').value='';
+  indFilterCat='all';
+  renderIndFilterTabs(); renderIndTable();
+  showToast('새로고침 되었습니다.');
+});
+document.getElementById('ind-search-input').addEventListener('keydown', e=>{ if(e.key==='Enter') renderIndTable(); });
+
+document.getElementById('pdca-year').addEventListener('change', updatePdcaNote);
+document.getElementById('pdca-month').addEventListener('change', updatePdcaNote);
+document.getElementById('pdca-query-btn').addEventListener('click', ()=>{
+  updatePdcaNote();
+  renderPdcaTable();
+  renderPdcaManagePanel();
+  showToast('조회되었습니다.');
+});
+
+document.getElementById('cat-add-btn').addEventListener('click', addNewCategory);
+document.getElementById('kd-add-btn').addEventListener('click', addNewIndicator);
+document.getElementById('kd-save-btn').addEventListener('click', ()=>{
+  const missing = INDICATORS.filter(i=>!hasSubs(i) && !isYesNo(i) && (i.target===null||i.target===undefined));
+  renderKdTable();
+  if(missing.length){ showToast(`4분기(최종) 목표값이 비어 있는 지표가 ${missing.length}건 있습니다. (${missing.map(i=>i.name).slice(0,3).join(', ')}${missing.length>3?' 외':''})`); }
+  else { showToast('저장되었습니다.'); }
+  saveToCloud();
+});
+document.getElementById('pdca-save-btn').addEventListener('click', ()=>{
+  renderPdcaTable(); renderPdcaManagePanel();
+  showToast('저장되었습니다.');
+  saveToCloud();
+});
+document.getElementById('kd-search-btn').addEventListener('click', ()=>{ kdSearchQ = document.getElementById('kd-search-input').value.trim(); renderKdTable(); });
+document.getElementById('kd-search-input').addEventListener('keydown', e=>{ if(e.key==='Enter'){ kdSearchQ = e.target.value.trim(); renderKdTable(); } });
+
+// ============================================================
+// INIT
+// ============================================================
+migrateData();
+renderDashboard();
+renderIndFilterTabs();
+renderIndTable();
+initPdcaSelectors();
+renderPdcaFilterTabs();
+renderPdcaTable();
+renderPdcaManagePanel();
+renderCatGrid();
+renderKdFilterTabs();
+renderKdTable();
+renderDelTable();
+renderReportFilterTabs();
+renderReportTable();
+initCloudSync();
+</script>
+</body>
+</html>
